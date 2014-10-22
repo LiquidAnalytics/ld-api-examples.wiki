@@ -103,7 +103,7 @@ If an item was rejected due to validation, it is returned in the "rejectedItems"
         "headers": {
             "category": "entity",
             "type": "Account",
-            "action":"Create"
+            "action":"Create",
             "receiptType" : "Error",
             "receiptMessage" : "No primary key"
         },
