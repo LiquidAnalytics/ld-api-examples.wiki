@@ -17,11 +17,11 @@ The output of the API has the following structure:
 
 ```json
 {
-	“items”: [ 
-    //Items in LD Item JSON structure 	
-    ],
-	“maxProcessedAt”: maximumTimestampOfReturnedItems,
-    "lastId": lastItemIdOfReturnedITems
+	"items": [ 
+    ...
+       ],
+	"maxProcessedAt": maximumTimestampOfReturnedItems,
+        "lastId": lastItemIdOfReturnedITems
 }
 ```
 
@@ -33,8 +33,7 @@ For example, initial call to retrieve all "Account" items:
 headers = {'content-type':'application/json', 'Authorization':'Bearer ' + accessToken}
 resp = requests.post(options.hostUrl + '/ls/api/items/updates', headers=headers, data={
        "itemType":"Account",
-       "max":10,
-       "processedAfter":0}
+       "max":10}
       )
 ```
 
@@ -42,9 +41,25 @@ The result will look like this:
 ```json
 {
     "items" : [
- 
-    ]
+ ... account items ...
+    ],
+    "maxProcessedAt":1393650000000,
+    "lastId":"ae12ef678716238767eeef887"
 }
 ```
 
-For example, the following Python script illustrates how to retrieve all updates Sources since March 1st in batches of 10: https://github.com/LiquidAnalytics/ld-api-examples/blob/master/python/updates.py
+To retrieve the next batch:
+
+```python
+headers = {'content-type':'application/json', 'Authorization':'Bearer ' + accessToken}
+resp = requests.post(options.hostUrl + '/ls/api/items/updates', headers=headers, data={
+       "itemType":"Account",
+       "processedAfter": 1393650000000,
+       "lastId":"ae12ef678716238767eeef887",
+       "max":10}
+      )
+```
+
+If no items have been updated, the response will have an empty "items" element.
+
+For an example of a  Python script that retrieves accounts updated since March 1st,2014 in batches of 10  see [https://github.com/LiquidAnalytics/ld-api-examples/blob/master/python/updates.py](here)
