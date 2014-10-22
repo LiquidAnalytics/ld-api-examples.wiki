@@ -99,7 +99,7 @@ If an item was rejected due to validation, it is returned in the "rejectedItems"
 {
     "count":4,
     "rejectedItems": [
- {
+       {
         "headers": {
             "category": "entity",
             "type": "Account",
@@ -110,7 +110,7 @@ If an item was rejected due to validation, it is returned in the "rejectedItems"
         "data": {
             "accountClass": "/Account/accountClass[invoiced]",
           }
-}
+       }
     ]
 }
 ```
