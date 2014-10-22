@@ -62,4 +62,4 @@ resp = requests.post(options.hostUrl + '/ls/api/items/updates', headers=headers,
 
 If no items have been updated, the response will have an empty "items" element.
 
-For an example of a  Python script that retrieves accounts updated since March 1st,2014 in batches of 10  see [https://github.com/LiquidAnalytics/ld-api-examples/blob/master/python/updates.py](here)
+For an example of a  Python script that retrieves accounts updated since March 1st,2014 in batches of 10  see [here](https://github.com/LiquidAnalytics/ld-api-examples/blob/master/python/updates.py)
