@@ -93,7 +93,10 @@ or
 
 ## Example
 ```python
-headers = {'content-type':'application/json', 'Authorization':'Bearer ' + accessToken}
-resp = requests.post(options.hostUrl + '/ls/api/items/upsert', data=json.dumps(data), headers=headers)
+headers = {'content-type':'application/json', 
+     'Authorization':'Bearer ' + accessToken}
+resp = requests.post(options.hostUrl + 
+    '/ls/api/items/upsert', data=json.dumps(data), 
+    headers=headers)
 ```
 Complete code example can be found [here](https://github.com/LiquidAnalytics/ld-api-examples/blob/master/python/upsert.py)
