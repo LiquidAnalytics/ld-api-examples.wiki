@@ -1,0 +1,91 @@
+## POST /ls/api/items/upsert
+
+Post format:
+* OAuth2 authorization header, (Authorization bearer token) and 
+* Body is JSON list of LD items. "action" header denotes Create, Merge, Update, or Delete. For deletes, only the primary key fields are required in the data part of the item. 
+
+For example, Account items :
+```json
+[
+    {
+        "headers": {
+            "category": "entity",
+            "type": "Account",
+            "action":"Create"
+        },
+        "data": {
+            "accountClass": "/Account/accountClass[invoiced]",
+            "accountFamily": "/Account/accountFamily[]/group[]",
+            "accountId": "ABC123",
+            "accountNumber": "ABC123",
+            "accountType": "",
+            "chain": "",
+            "channel": "20",
+            "currency": "USD",
+            "distributionPoint": "",
+            "name": "EXAMPLE CUSTOMER #1",
+            "orgPath": "",
+            "paymentTerms": "CCOD",
+            "riskCategory": "",
+            "salesOffice": "",
+            "storeId": "",
+            "userId": "",
+            "exposure": 0.0,
+            "limit": 0.0,
+            "creditBlock": true,
+            "overallBlock": false,
+            "accountLicenseInformation": [
+                {
+                    "licenseNumber": "TEST SAMPLES",
+                    "licenseValidFrom": "2014-02-01T05:00:00+0000",
+                    "licenseValidTo": "2015-02-28T05:00:00+0000",
+                    "licenseType": "7"
+                }
+            ],
+            "addresses": [
+                {
+                    "name": "EXAMPLE CUSTOMER #1",
+                    "city": "STORYBROOK",
+                    "postalCode": "12345",
+                    "region": "ME",
+                    "addressLine1": "1 FAIRY TALE BLVD",
+                    "country": "US",
+                    "addressType": "Work",
+                    "addressLine2": "",
+                    "addressLine3": "",
+                    "addressNote": "",
+                    "primary": true
+                }
+            ],
+            "deliveryDays": [
+                "Thu"
+            ],
+            "phones": [
+                {
+                    "phoneNumber": "2223334455",
+                    "phoneCountryCode": "1",
+                    "phoneType": "office"
+                }
+            ]
+        }
+    }
+]
+```
+
+Post response is JSON containing count of items processed and a list of rejected items if any. For example:
+
+{
+    "count":2
+}
+
+or
+
+{
+    "count":4,
+    "rejectedItems": [
+...
+    ]
+}
+Complete Example
+
+See https://github.com/LiquidAnalytics/ld-api-examples/blob/master/python/upsert.py . This code example upserts
