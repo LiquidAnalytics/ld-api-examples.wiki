@@ -90,6 +90,30 @@ or
     ]
 }
 ```
+## Error Conditions
+### HTTP 400 Bad Request
+In the event of malformed upsert request, the system will return HTTP 400 Bad Request status.
+### Rejected Items
+If an item was rejected due to validation, it is returned in the "rejectedItems" list of the response as shown above. The error condition is specified in "receiptType" header and message is in "receiptMessage":
+```json
+{
+    "count":4,
+    "rejectedItems": [
+ {
+        "headers": {
+            "category": "entity",
+            "type": "Account",
+            "action":"Create"
+            "receiptType" : "Error",
+            "receiptMessage" : "No primary key"
+        },
+        "data": {
+            "accountClass": "/Account/accountClass[invoiced]",
+          }
+}
+    ]
+}
+```
 
 ## Example
 ```python
