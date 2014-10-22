@@ -5,6 +5,7 @@ Use this API to get a list of records that have been modified since last time th
 POST /ls/api/items/updates
 
 Post parameters:
+
 | Parameter | Description |
 |:---------:|:------------:|
 |itemType|Item type as per LD schema |
