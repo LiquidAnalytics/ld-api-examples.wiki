@@ -1,4 +1,4 @@
 # Liquid Decisions JSON REST API
 ## Getting Started
 
-[test]
+[[OAuth2]]
