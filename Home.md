@@ -19,14 +19,3 @@ Use [[Upsert API]] to send updates, creates, and deletes to Liquid Decisions.
 ## Replicating Updates
 
 Use [[Updates and Deletes API]] to get records that have been updated or deleted since last call.
-
-## Querying Data in Liquid Decisions
-
-Use [[Query API]] for:
-
-1. Query Data stored by LDS
-2. Call functions to retrieve pricing, inventory and other information in real-time.
-
-## Submitting Transactions via LDS
-
-[[Transactions API]] is used to submit and track asynchronous transactions against business workflow systems.
