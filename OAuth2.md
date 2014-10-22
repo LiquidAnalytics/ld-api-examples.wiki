@@ -20,3 +20,18 @@ An example scope value may be:
 
 scope=MyCommunity
 
+## Code Example
+
+```python
+resp = requests.post(options.hostUrl + '/ls/api/oauth2/token', data={
+"grant_type":"password",
+"client_id":options.clientId,
+"client_secret":options.clientSecret,
+"username": options.userId,
+"password":options.password,
+"scope":"community=" + options.community})
+accessInfo = json.loads(resp.text)
+accessToken = accessInfo['access_token']
+```
+
+Complete source code can be found [here](https://github.com/LiquidAnalytics/ld-api-examples/blob/master/python/oauth2Token.py)
