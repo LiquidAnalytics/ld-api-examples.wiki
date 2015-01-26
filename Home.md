@@ -27,6 +27,6 @@ Use [[Query API]] for:
 1. Query Data stored by LDS
 2. Call functions to retrieve pricing, inventory and other information in real-time.
 
-## Submitting Transactions via LDS
+## Creating a Transactions Endpoint
 
-[[Transactions API]] is used to submit and track asynchronous transactions against business workflow systems.
+Use [[JSON Transactions Interface]]
