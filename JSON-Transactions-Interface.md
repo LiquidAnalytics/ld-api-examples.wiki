@@ -11,7 +11,8 @@ The endpoint must accept an HTTP POST protected with BASIC HTTP Authentication.
 
 HTTP body is of mime type “application/json” and is a JSON list of objects 
 that conform to LD item schema. Examples of items may be obtained from Mission Control.
-The list may contain one or more objects. 
+The list may contain only one object as of January, 2015. This may change in the future to support
+multiple transactions per post.
 
 For example, an HTTP POST submitting a Cart may look like this:
 
@@ -148,3 +149,8 @@ Reason codes can be as follows:
 |Success|Transaction has been accepted by the endpoint and processed successfully. If status==Completed and reason is not provided, reason is assumed to be Success |
 |Error|	Transaction has resulted in a business logic error|
 |SystemError|A system error has prevented this transaction from being processed successfully|
+
+The endpoint should return the item that was sent in the HTTP POST with all modifications applied.
+For example, in case of Carts, the customer may want to populate "orderNumber" and update 
+processStatus to the next workflow state. LDS will consider transaction a failure if status=Completed
+and tableData is null or empty.
