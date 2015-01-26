@@ -20,7 +20,7 @@ For example, an HTTP POST submitting a Cart may look like this:
 	{
 	"accountId": "ACCOUNTID1",
     "cartId": "93576A49-2EA0-4FA4-8E20-KIKIKK",
-    "cartType": "/Workflow/cartType[Payment]",
+    "cartType": "/Workflow/cartType[Cart]",
     "createdByUser": "oleg.dulin@liquidanalytics.com",
     "currency": "",
     "customerMessage": "This is a Test customer message",
