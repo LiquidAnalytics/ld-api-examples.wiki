@@ -10,7 +10,8 @@ The endpoint must accept an HTTP POST protected with BASIC HTTP Authentication.
 #### POST Body
 
 HTTP body is of mime type “application/json” and is a JSON list of objects 
-that conform to LD item schema. The list may contain one or more objects. 
+that conform to LD item schema. Examples of items may be obtained from Mission Control.
+The list may contain one or more objects. 
 
 For example, an HTTP POST submitting a Cart may look like this:
 
@@ -38,7 +39,8 @@ For example, an HTTP POST submitting a Cart may look like this:
         "uom": "/Data/uom[Case]",
         "itemId": "011e52927903f0af1c6a36b83861938ae0596dc9",
         "cartId": "93576A49-2EA0-4FA4-8E20-ERERGH",
-        "productDescription": "Some Product Sold in Cases",
+        "productDescription": 
+        	"Some Product Sold in Cases",
         "requestedTotalPrice": "12.0",
         "productId": "014216DCDEND1P",
         "itemType": "Product",
@@ -49,7 +51,8 @@ For example, an HTTP POST submitting a Cart may look like this:
         "uom": "/Data/uom[Bottle]",
         "itemId": "011e52927903f0af1c6a36b83861938ae0596dc9",
         "cartId": "93576A49-2EA0-4FA4-8E20-ERERGH",
-        "productDescription": "Some Product Sold in Bottles",
+        "productDescription": 
+        	"Some Product Sold in Bottles",
         "requestedTotalPrice": "12.0",
         "productId": "014216DCDEND1P",
         "itemType": "Product",
@@ -94,7 +97,8 @@ For example, a response to the above Cart transaction may look like this:
 						"uom": "/Data/uom[Case]",
 						"itemId": "011e52927903f0af1c6a36b83861938ae0596dc9",
 						"cartId": "93576A49-2EA0-4FA4-8E20-ERERGH",
-						"productDescription": "Some Product Sold in Cases",
+						"productDescription": 
+							"Some Product Sold in Cases",
 						"requestedTotalPrice": "12.0",
 						"productId": "014216DCDEND1P",
 						"itemType": "Product",
@@ -105,7 +109,8 @@ For example, a response to the above Cart transaction may look like this:
 						"uom": "/Data/uom[Bottle]",
 						"itemId": "011e52927903f0af1c6a36b83861938ae0596dc9",
 						"cartId": "93576A49-2EA0-4FA4-8E20-ERERGH",
-						"productDescription": "Some Product Sold in Bottles",
+						"productDescription": 
+							"Some Product Sold in Bottles",
 						"requestedTotalPrice": "12.0",
 						"productId": "014216DCDEND1P",
 						"itemType": "Product",
@@ -118,4 +123,28 @@ For example, a response to the above Cart transaction may look like this:
 ]
 ```
 
+#### Error Handling
 
+The endpoint should always return HTTP 200 OK. A non-200 response is considered a system error.
+
+The endpoint should indicate error conditions in the "status" and "reason" fields of the 
+POST response. 
+
+* status indicates the status of the response,
+* reason indicates the reason for status,
+* message is an optional message with human readable explanation for both status and reason
+
+Status codes can be as follows:
+
+| Status | Description |
+|:---------:|:------------:|
+|Completed|Transaction has been accepted by the endpoint |
+|NoResult|	Transaction has resulted in an error and no result has been returned|
+
+Reason codes can be as follows:
+
+| Reason | Description |
+|:---------:|:------------:|
+|Success|Transaction has been accepted by the endpoint and processed successfully. If status==Completed and reason is not provided, reason is assumed to be Success |
+|Error|	Transaction has resulted in a business logic error|
+|SystemError|A system error has prevented this transaction from being processed successfully|
