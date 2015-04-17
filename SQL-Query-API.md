@@ -11,7 +11,7 @@ The sqlQuery api is a way to send custom queries to be run directly on the sql d
         * String representing the SQL Query to be run
     2. itemType (optional)
         * String representing the item type the results should be returned as
-        * When itemType is not specified, results will be returned in TableData format 
+        * When itemType is not specified, results will be returned in TableData format
 	* When itemType is specified, results will be returned in Item format
         * If specifying itemType, the query issued must include an h_id column that is selected from the table that corresponds to the specified itemType
     3. faultBlocks (optional)
