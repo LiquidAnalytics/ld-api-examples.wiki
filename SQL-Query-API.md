@@ -5,7 +5,7 @@ The sqlQuery api is a way to send custom queries to be run directly on the sql d
 
 ##Post format:
 * OAuth2 authorization header, (Authorization bearer token) 
-    * See OAuth2 
+    * See [[OAuth2]]
 * Post Parameters
     1. query
         * String representing the SQL Query to be run
