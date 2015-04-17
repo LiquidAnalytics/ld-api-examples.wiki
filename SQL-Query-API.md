@@ -1,21 +1,22 @@
 # POST /ls/api/data/sqlQuery
 
 ##Overview
-The sqlQuery api is a way to send custom queries to be run directly on the sql database for a community.  It returns results in two formats, TableData or Items, depending on the input to the API.
+The sqlQuery api is a way to send custom queries to be run directly on the sql database of a community.  It returns results in two formats, TableData or Items, depending on the input to the API.
 
 ##Post format:
 * OAuth2 authorization header, (Authorization bearer token) 
     * See OAuth2 
 * Post Parameters
     1. query
-        * String representing the SQL Query you would like to run
+        * String representing the SQL Query to be run
     2. itemType (optional)
-        * String representing the item type you would like the results returned as
-        * If itemType is not specified, results will be returned in TableData format rather than Item format
-        * If you are specifying itemType, the query issude must include an h_id column that is selected from the table that corresponds to the specified itemType
+        * String representing the item type the results should be returned as
+        * When itemType is not specified, results will be returned in TableData format 
+	* When itemType is specified, results will be returned in Item format
+        * If specifying itemType, the query issued must include an h_id column that is selected from the table that corresponds to the specified itemType
     3. faultBlocks (optional)
-        * boolean representing whether or not you want blocks on the item faulted in automatically  
-        * Only used if you are specifying itemType, otherwise it is ignored
+        * boolean representing whether or not  want blocks on the item faulted in automatically  
+        * Only used if itemType is specified, otherwise it is ignored
 
 ##Examples
 
