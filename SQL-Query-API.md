@@ -90,10 +90,10 @@ resp = requests.post(server + '/ls/api/data/sqlQuery',
 ]
 ```
 ###Notes
-* The sqlQuery API will return at most 5000 results, regardless of the actual number of rows the provided query would have provided
+* The sqlQuery API will return at most 5000 results, regardless of the actual number of rows the provided query would have returned
     *  This API is not meant for mass retrieval of data
 * The sqlQuery API is only capable of executing read only queries.  Any statements that would alter table data are rejected
-* Queries issued to the sqlQuery API have 30 seconds to execute, at which point they will timeout.
+* Queries issued to the sqlQuery API have 30 seconds to execute, at which point they will timeout
     * Long running or complicated queries should not be issued through this API
 
 
