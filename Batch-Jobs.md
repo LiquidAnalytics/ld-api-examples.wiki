@@ -16,19 +16,20 @@ OAuth2 Access Token
 |contentType| The file data type {'application/json','plain/text'}|
 |notificationEmail|Optional: An email address that will be updated with the jobs' status|
 
-Example 
+Example: 
 
 ```python
 
 files = {'file': ('data.json', open('data.json', 'rb'), 'application/json', {'Expires': '0'})}
 
 parameters = {
-                'notificationEmail': 'david.rivera@liquidanalytics.com', 
-		'jobName': 'Python Job',
-		'contentType':'application/json',
-		'itemType':'Attendee'}
+              'notificationEmail': 'david.rivera@liquidanalytics.com', 
+              'jobName': 'Python Job',
+              'contentType':'application/json',
+              'itemType':'Attendee'}
 
-responce = requests.post(server + '/ls/api/batch/import'.format(com), 
+responce = requests.post(
+                     server + '/ls/api/batch/import'.format(com), 
                      headers={'Authorization':'Bearer ' + accessToken}, 
                      files=files, 
                      data=parameters)
