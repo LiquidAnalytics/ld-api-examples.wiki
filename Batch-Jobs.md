@@ -22,11 +22,15 @@ Example
 
 files = {'file': ('data.json', open('data.json', 'rb'), 'application/json', {'Expires': '0'})}
 
-parameters = {  'notificationEmail': 'david.rivera@liquidanalytics.com', 
+parameters = {
+                'notificationEmail': 'david.rivera@liquidanalytics.com', 
 		'jobName': 'Python Job',
 		'contentType':'application/json',
 		'itemType':'Attendee'}
 
-resp = requests.post(server + '/ls/api/batch/import'.format(com), headers={'Authorization':'Bearer ' + accessToken}, files=files, data=parameters)
+responce = requests.post(server + '/ls/api/batch/import'.format(com), 
+                     headers={'Authorization':'Bearer ' + accessToken}, 
+                     files=files, 
+                     data=parameters)
 
 ```
