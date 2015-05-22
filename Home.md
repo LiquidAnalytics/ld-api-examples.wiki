@@ -24,3 +24,7 @@ Use [[Updates and Deletes API]] to get records that have been updated or deleted
 ## Creating a Transactions Endpoint
 
 Use [[JSON Transactions Interface]] to allow LD to submit transactions against non-LD endpoints.
+
+## Summit Batch Import Job
+
+Use [[Batch Jobs]] to submit batch import jobs to Liquid Decisions.
