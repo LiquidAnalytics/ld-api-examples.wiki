@@ -110,7 +110,7 @@ responce = requests.post(
 
 ### Job Import Request Response
 
-After the file import is completely uploaded to the LDS server a job status response will be returned with information about the job and its job Id that can be used to further query the job's status. The response will be in json format and follow the Batch Job Progress:Response format.
+After the file import is completely uploaded to the LDS server a job status response will be returned with information about the job and its job Id that can be used to further query the job's status. The response will be in json format and follow the [[Batch Job:Batch Job Progress]].
  
 ### Import Job Notifications
 
