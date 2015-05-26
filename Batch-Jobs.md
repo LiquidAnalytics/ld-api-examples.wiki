@@ -1,4 +1,19 @@
-## Import
+# Batch Job Status
+
+These are the following status a batch job can be in:
+
+|Status|Description|
+|:-------:|:----------:|
+|Initialized| A new job has been received and is being accepted|
+|Accepted| The job has been accepted and is ready to run|
+|Processing| The job has begun processing|
+|Completed| The job has been completed|
+|Rejected| There was an error with the job parameters or file that caused the job to be rejected|
+|Canceling| A request to cancel the job has been received and the job will be canceled next time it is up for processing|
+|Canceled| The job has been canceled|
+|Failed| During processing there was an error with the job that caused the job to fail to complete|
+
+# Import
 
 Use this API to import JSON or CVS files to Liquid Decisions
 
