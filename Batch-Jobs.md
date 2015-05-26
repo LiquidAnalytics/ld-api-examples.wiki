@@ -13,6 +13,63 @@ These are the following status a batch job can be in:
 |Canceled| The job has been canceled|
 |Failed| During processing there was an error with the job that caused the job to fail to complete|
 
+# Batch Job Progress
+
+Use this API to query a previously submitted Batch Job status:
+
+POST /ls/api/batch/status
+
+### Post Parameters:
+
+OAuth2 Access Token
+
+|Parameter| Description|
+|:-------:|:----------:|
+|jobId|The unique identifier for the job that status is being queried|
+
+### Example
+
+```python
+
+payload = {'jobId':jobId}
+
+response = requests.post(server + '/ls/api/batch/status'.format(com), headers={'Authorization':'Bearer ' + accessToken}, data=payload)
+
+````
+
+### Response 
+
+The response will be in json format and contain the following fields:
+
+|Parameter| Description|
+|:-------:|:----------:|
+|submitTime|The time the job was submitted|
+|jobId|A unique job identifier that can be used to query job status|
+|notificationEmail|Optional: An email address that will be updated with the jobs' status|
+|jobName|The name for the import job|
+|contentType| The file data type {'application/json','plain/text'}|
+|itemType| Item type as per LD schema that the job will be importing|
+|recordsProcessed| The total counts of records from the job that have been processed|
+|runTime|The actual runtime of the server in milliseconds|
+|status| The current job status|
+|reason| A message that details the current job status|
+
+### Example:
+```json
+{
+  "submitTime": "2015-05-26T13:35:25+0000",
+  "jobId": "e25a5d4b-f9a5-4794-9ac2-4e026c0df40d",
+  "notificationEmail": "example@email.com",
+  "jobName": "Attendee Import Job",
+  "contentType": "application/json",
+  "itemType": "Attendee",
+  "recordsProcessed": "0",
+  "runTime": "0",
+  "status": "Accepted",
+  "reason": "The file has been stored and the job is ready for processing"
+}
+```
+
 # Import
 
 Use this API to import JSON or CVS files to Liquid Decisions
@@ -53,33 +110,8 @@ responce = requests.post(
 
 ### Job Import Request Response
 
-After the file that contains the data to be imported is completely uploaded to the LDS server a job status response will be returned with information about the job and its job Id that can be used to further query the job's status. The response will be in json format and contain the following fields:
+After the file import is completely uploaded to the LDS server a job status response will be returned with information about the job and its job Id that can be used to further query the job's status. The response will be in json format and follow the Batch Job Progress:Response format.
+ 
+### Import Job Notifications
 
-|Parameter| Description|
-|:-------:|:----------:|
-|submitTime|The time the job was submitted|
-|jobId|A unique job identifier that can be used to query job status|
-|notificationEmail|Optional: An email address that will be updated with the jobs' status|
-|jobName|The name for the import job|
-|contentType| The file data type {'application/json','plain/text'}|
-|itemType| Item type as per LD schema that the job will be importing|
-|recordsProcessed| The total counts of records from the job that have been processed|
-|runTime|The actual runtime of the server in milliseconds|
-|status| The current job status|
-|reason| A message that details the current job status|
-
-### Example:
-```json
-{
-  "submitTime": "2015-05-26T13:35:25+0000",
-  "jobId": "e25a5d4b-f9a5-4794-9ac2-4e026c0df40d",
-  "notificationEmail": "example@email.com",
-  "jobName": "Attendee Import Job",
-  "contentType": "application/json",
-  "itemType": "Attendee",
-  "recordsProcessed": "0",
-  "runTime": "0",
-  "status": "Accepted",
-  "reason": "The file has been stored and the job is ready for processing"
-}
-``` 
+After the Batch Import job has been accepted it will be run in the LDS server. When the job is completed or any error that prevents the job to finish processing occurs an email will be sent to the notificationEmail (if one is provided) to notify the user of the completion/failure of the job. 
