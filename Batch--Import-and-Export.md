@@ -85,6 +85,8 @@ OAuth2 Access Token
 |jobName|The name for the import job|
 |itemType| Item type as per LD schema that the job will be importing|
 |file| The file that contains the items to be imported|
+|template|Optional: The template to be used if the file is of CSV type|
+|merge|Optional: The value will determine if files are merge or overridden {True, False}. Default is override. |
 |contentType| The file data type {'application/json','plain/text'}|
 |notificationEmail|Optional: An email address that will be updated with the jobs' status|
 
@@ -98,7 +100,8 @@ parameters = {
               'notificationEmail': 'example@email.com', 
               'jobName': 'Attendee Import Job',
               'contentType':'application/json',
-              'itemType':'Attendee'}
+              'itemType':'Attendee'
+              'merge':False'}
 
 responce = requests.post(
                      server + '/ls/api/batch/import'.format(com), 
