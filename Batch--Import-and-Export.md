@@ -136,9 +136,10 @@ OAuth2 Access Token
 |itemType| Item type as per LD schema that the job will be importing|
 |contentType| The format of the file that the data will be exported to {'application/json','plain/text'}|
 |template|Optional: The template to be used if the export file is of CSV type|
-|sqlQuery*| Optional: A SQL query that's result set yields the data to be exported|
-|filters* **|Optional: Set of filters will be applied and only Items matching the filters will be exported|
+|sqlQuery| Optional*: A SQL query that's result set yields the data to be exported|
+|filters**|Optional*: Set of filters will be applied and only Items matching the filters will be exported|
 
-\*If no filters and no sqlQuery are provided all of the records for the itemType will be exported
-\*\*If both a sqlQuery and filters are provided the filters will be disregarded and the sql query will be prioritized   
+|:----:|:----:|
+|\*If no filters and no sqlQuery are provided all of the records for the itemType will be exported|
+|\*\*If both a sqlQuery and filters are provided the filters will be disregarded and the sql query will be prioritized|   
 
