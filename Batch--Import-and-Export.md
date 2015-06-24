@@ -104,7 +104,7 @@ parameters = {
               'merge':False'}
 
 responce = requests.post(
-                     server + '/ls/api/batch/import'.format(com), 
+                     server + '/ls/api/batch/import'.format(community), 
                      headers={'Authorization':'Bearer ' + accessToken}, 
                      files=files, 
                      data=parameters)
@@ -135,11 +135,43 @@ OAuth2 Access Token
 |notificationEmail|Optional: An email address that will be updated with the jobs' status|
 |itemType| Item type as per LD schema that the job will be importing|
 |contentType| The format of the file that the data will be exported to {'application/json','plain/text'}|
-|template|Optional: The template to be used if the export file is of CSV type|
+|template|Optional: The velocity template to be used to convert from the Item JSON to CSV format|
 |sqlQuery| Optional*: A SQL query that's result set yields the data to be exported|
 |filters**|Optional*: Set of filters will be applied and only Items matching the filters will be exported|
 
-|:----:|:----:|
+|Note:|
+|:--:|
 |\*If no filters and no sqlQuery are provided all of the records for the itemType will be exported|
 |\*\*If both a sqlQuery and filters are provided the filters will be disregarded and the sql query will be prioritized|   
 
+### Example: 
+
+```python
+
+filters = { "userId":"john.doe@community.com",
+            "processStatus":"/Workflow/processStatus[Editing]"}
+
+parameters = {
+                'notificationEmail': options.notificationEmail, 
+                'jobName': jobName,
+                'itemType': itemType,
+                'sqlQuery': sqlQuery,
+                'contentType': contentType,
+                'filters': str(filters),
+                'template': template}
+
+response = requests.post(
+                          server + '/ls/api/batch/export'.format(community), 
+                          headers={'Authorization':'Bearer ' + accessToken}, 
+                          data=parameters)
+
+
+```
+
+### Job Export Request Response
+
+After the export request is processed a job status response will be returned with information about the job and its job Id that can be used to further query the job's status. The response will be in json format and follow the [Batch Status Response](Batch Jobs#response).
+ 
+### Export Job Notifications
+
+After the Batch Export job has been accepted it will be run in the LDS server. When the job is completed or any error that prevents the job to finish processing occurs an email will be sent to the notificationEmail (if one is provided) to notify the user of the completion/failure of the job. The response will contain one or more links to download the results of the export job. The links will expire in a week after the job has been completed.  
