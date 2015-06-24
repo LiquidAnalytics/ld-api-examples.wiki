@@ -169,6 +169,8 @@ response = requests.post(
 
 ```
 
+Complete code example can be found [here](https://github.com/LiquidAnalytics/ld-api-examples/blob/master/python/batchExport.py)
+
 ### Job Export Request Response
 
 After the export request is processed a job status response will be returned with information about the job and its job Id that can be used to further query the job's status. The response will be in json format and follow the [Batch Status Response](Batch Jobs#response).
