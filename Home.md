@@ -27,4 +27,4 @@ Use [[JSON Transactions Interface]] to allow LD to submit transactions against n
 
 ## Summiting Batch Import Jobs
 
-Use [[Batch Jobs]] to submit batch import jobs to Liquid Decisions.
+Use [[Batch  Import and Export]] to submit batch import jobs to Liquid Decisions.
