@@ -69,6 +69,7 @@ The response will be in json format and contain the following fields:
   "reason": "The file has been stored and the job is ready for processing"
 }
 ```
+Complete code example can be found [here](https://github.com/LiquidAnalytics/ld-api-examples/blob/master/python/batchImport.py)
 
 # Import
 
