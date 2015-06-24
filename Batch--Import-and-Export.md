@@ -119,7 +119,7 @@ After the file import is completely uploaded to the LDS server a job status resp
 
 After the Batch Import job has been accepted it will be run in the LDS server. When the job is completed or any error that prevents the job to finish processing occurs an email will be sent to the notificationEmail (if one is provided) to notify the user of the completion/failure of the job.
 
- # Export
+# Export
 
 Use this API to export data from Liquid Decisions into CSV or JSON format.
 
@@ -139,6 +139,6 @@ OAuth2 Access Token
 |sqlQuery*| Optional: A SQL query that's result set yields the data to be exported|
 |filters* **|Optional: Set of filters will be applied and only Items matching the filters will be exported|
 
-*If no filters and no sqlQuery are provided all of the records for the itemType will be exported
-**If both a sqlQuery and filters are provided the filters will be disregarded and the sql query will be prioritized   
+\*If no filters and no sqlQuery are provided all of the records for the itemType will be exported
+\*\*If both a sqlQuery and filters are provided the filters will be disregarded and the sql query will be prioritized   
 
