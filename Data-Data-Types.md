@@ -59,6 +59,7 @@ Business opens at 9 AM and closed at 5 PM.  Something is visible on the user's d
 ####Example Data
 * 09:00:00.000 // 9 AM
 * 17:00:00.000 // 5 PM
+
 ####Technical Details
 * Java class - org.joda.time.LocalTime
 * Postgres datatype - time without timezone
