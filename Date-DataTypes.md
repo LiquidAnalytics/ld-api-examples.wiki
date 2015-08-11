@@ -54,7 +54,7 @@ Product X goes on sales on July 11th, 2015 at 10 AM, worldwide.  Something becom
 Represents a time of day without date or timezone information.  Follows HH:mm:ss.SSS format.
 
 ####Example Usage
-Business opens at 9 AM and closed at 5 PM.  Something is visible on the user's device between these times, in the user's timezone.
+Business opens at 9 AM and closes at 5 PM.  Something is visible on the user's device between these times, in the user's timezone.
 
 ####Example Data
 * 09:00:00.000 // 9 AM
