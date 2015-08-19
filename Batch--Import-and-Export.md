@@ -134,7 +134,7 @@ OAuth2 Access Token
 |:-------:|:----------:|
 |jobName|The name for the import job|
 |notificationEmail|Optional: An email address that will be updated with the jobs' status|
-|itemType| Item type as per LD schema that the job will be importing|
+|itemType| Item type as per LD schema that the job will be exporting|
 |contentType| The format of the file that the data will be exported to {'application/json','plain/text'}|
 |template|Optional: The velocity template to be used to convert from the Item JSON to CSV format|
 |sqlQuery| Optional*: A SQL query that's result set yields the data to be exported|
