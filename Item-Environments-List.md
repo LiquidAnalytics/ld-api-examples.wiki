@@ -1,6 +1,6 @@
 ## Item Environments List Overrides
 
-We use configuration items to configure various things in our application.  Certain configuration settings needed for our applications sometimes differ between environments.  The most common case of this is a URL that connects to an outside URL, for example a URL a customer might provide for inventory data. Usually there will be different endpoints available for Dev, QA, and Production systems.
+We use configuration items to configure various things in our application.  Certain configuration settings needed for our applications sometimes differ between environments.  The most common case of this is a URL that connects to an outside system, for example a URL a customer might provide for inventory data. Usually there will be different endpoints available for Dev, QA, and Production systems.
 
 Item Environments List is a way to configure different field values to be used on a given configuration item, depending on what environment the item is currently living in.
 
@@ -62,7 +62,7 @@ Then also create a block schema, matching the blockType specified above. By conv
 }
 ```
 
-The block schema requires a field named "environment", and then all other fields on the schema should match field names that you would want to override from the main schema.  In this example, the only field we will override on the configuration item is called "function".
+The block schema requires a field named "environment", and then all other fields on the schema should match field names that you would want to override from the main schema.  In this example, the only field we will override on the configuration item is called "functionUrl".
 
 ### Defining the Item
 
@@ -113,7 +113,7 @@ In the example above, in the LDCLOUD_DEV environment, the functionUrl would be s
 
 ### What the Device Sees
 
-When dealing with items that have environment list overrides, the server automatically does the overriding internally, and so any devices that receive the items will receive it with defaults already applied and without the environments list present.  This way, consumers of items, such as devices, do not have to worry about parsing the environments list themselves in order to find the correct data to use, the server takes care of it automatically.
+When dealing with items that have environment list overrides, the server automatically does the overriding internally, and so any devices that receive the items will receive it with overrides already applied and without the environments list present.  This way, consumers of items, such as devices, do not have to worry about parsing the environments list themselves in order to find the correct data to use, the server takes care of it automatically.
 
 In LDCLOUD_DEV, if the above example item was synced to the device, the device would get:
 
@@ -166,29 +166,29 @@ In order to properly setup an item with the proper environments list, you need t
 
 When you are on an item blotter for an item that contains an environments list, you will see an additional checkbox called "Expand Environments List":
 
-![Alt text](../images/EnvironmentsList1.png)
+![Alt text](/images/EnvironmentsList1.png)
  
 When this checkbox is checked, it means we want to view the full definition of the item including the environments list. As you can see in the blotter above, the environments list column is populated with data.
 
 When this checkbox is unchecked, it means we want to view the item with the overrides applied for the current environment:
 
-![Alt text](../images/EnvironmentsList2.png)
+![Alt text](/images/EnvironmentsList2.png)
 
 Now with overrides applied, you can see the environments list is no longer present and all overrides are applied on the data of the item.
 
 When you explore an item with environments list in Mission Control, you will also see this checkbox for "Expand Environments List":
 
-![Alt text](../images/EnvironmentsList3.png)
+![Alt text](/images/EnvironmentsList3.png)
 
 By default it is checked and you will see the full definition of the environments list.
 
 When you uncheck it, you see what the item looks like with overrides applied.  The item you see here is exactly what you can expect a device to receive when it syncs this item.
 
-![Alt text](../images/EnvironmentsList4.png)
+![Alt text](/images/EnvironmentsList4.png)
 
 If we look at the same item in QA environment, we see the values have been overidden properly for QA:
 
-![Alt text](../images/EnvironmentsList5.png)
+![Alt text](/images/EnvironmentsList5.png)
 
 ### Editing environments list in Mission Control
 
@@ -255,7 +255,8 @@ The functionUrl in the body of the item is already "http://devUrl.com", so havin
   }
 }
 ```
-Since no environment block is found for LDCLOUD_DEV, if we are in the dev environment, the item wil keep the default functionUrl defined in the body of the item, which is the proper dev url, so it works fine.
+Since no environment block is found for LDCLOUD_DEV, if we are in the dev environment, the item wil keep the default functionUrl defined in the body of the item, which is the proper dev url, so it works fine. If we are in QA or PROD, the proper environments block will be found and overridden properly.
+
 
 Additionally, it is possible that we might want the same values for more than 1 environment, and only a different value for Production.  For example, imagine we wanted the same URL for both DEV and QA, but something different for PROD, we could define an item like this:
 
@@ -277,4 +278,4 @@ Additionally, it is possible that we might want the same values for more than 1 
 }
 ```
 
-Here we define functionUrl to "http://devAndQAUrl.com", and we setup an override for LDCLOUD_PROD.  In this way, the item will keep the default value of "http://devAndQAUrl.com" in every environment other than LDCLOUD_PROD.
+Here we define functionUrl to "http://devAndQAUrl.com", and we setup an override for LDCLOUD_PROD.  In this way, the item will keep the default value of "http://devAndQAUrl.com" in every environment other than LDCLOUD_PROD, where it will be overridden.
