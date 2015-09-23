@@ -172,23 +172,23 @@ When this checkbox is checked, it means we want to view the full definition of t
 
 When this checkbox is unchecked, it means we want to view the item with the overrides applied for the current environment:
 
-![Alt text](/images/EnvironmentsList2.png)
+![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/EnvironmentsList2.png)
 
 Now with overrides applied, you can see the environments list is no longer present and all overrides are applied on the data of the item.
 
 When you explore an item with environments list in Mission Control, you will also see this checkbox for "Expand Environments List":
 
-![Alt text](/images/EnvironmentsList3.png)
+![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/EnvironmentsList3.png)
 
 By default it is checked and you will see the full definition of the environments list.
 
 When you uncheck it, you see what the item looks like with overrides applied.  The item you see here is exactly what you can expect a device to receive when it syncs this item.
 
-![Alt text](/images/EnvironmentsList4.png)
+![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/EnvironmentsList4.png)
 
 If we look at the same item in QA environment, we see the values have been overidden properly for QA:
 
-![Alt text](/images/EnvironmentsList5.png)
+![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/EnvironmentsList5.png)
 
 ### Editing environments list in Mission Control
 
