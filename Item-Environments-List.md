@@ -166,7 +166,7 @@ In order to properly setup an item with the proper environments list, you need t
 
 When you are on an item blotter for an item that contains an environments list, you will see an additional checkbox called "Expand Environments List":
 
-![Alt text](/images/EnvironmentsList1.png)
+![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/EnvironmentsList1.png)
  
 When this checkbox is checked, it means we want to view the full definition of the item including the environments list. As you can see in the blotter above, the environments list column is populated with data.
 
