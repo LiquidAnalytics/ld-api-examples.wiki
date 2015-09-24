@@ -152,7 +152,7 @@ At this point you have created a new callable function that executes Hello World
 
 2\. Download a code template and unzip it to some directory as detailed above. Modify the code in function.js. When you are done, rezip the directory with the updated code so it has the same structure as the template you downloaded. Now follow the steps detailed above however when the Create New Function dialogue comes up, make sure to hit the "Choose File" button and select the zip file you created. Now hit Create.
 
-At this point you have created a new callable function that executes the code you modified in function.js
+At this point you have created a new callable function that executes the code you packaged in your zip file.
 
 #### Updating an existing Callable Function Code
 There are 2 methods for updating an existing callable function
