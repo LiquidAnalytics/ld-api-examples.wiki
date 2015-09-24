@@ -35,7 +35,7 @@ A default code template for Callable functions is available for download in Miss
 
 ![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/CallableFunctions1.png)
 
-Pressing this button initiates a download of a zip file which contains the template code for a Hello World! example.
+Pressing this button initiates the download of a zip file which contains the template code for a Hello World! example.
 
 We recommend unzipping the zip file to a convenient location, and opening up the directory in your javascript IDE of choice in order to continue working on the code.
 
