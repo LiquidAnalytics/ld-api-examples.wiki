@@ -1,13 +1,14 @@
 ##Callable Functions
 
-Callable Functions allow the functionality of LiquidServer to be expanded with custom event or schedule driven microservices.  
+Callable Functions allow the functionality of LiquidServer to be expanded with custom event driven or schedule driven microservices.  
 
 ##Terminology
 
-* Callable Function - A small program written in Node.js (javascript) that follows certain conventions outlined below, that can be executed in response to various events in order to fulfill some piece of business logic.
+* Callable Function - A small program written in Node.js (javascript) that follows certain conventions outlined below, that can be executed in response to various system events in order to fulfill some piece of business logic.
 * system.Trigger - A common ItemSchema available in all communities. Items of this type can cause Callable Functions to be executed on demand in response to an item being created, updated or deleted.
-* system.ScheduledTask - A common ItemSchema available in all communities. Items of this type can cause Callable Functions to be executed based on a static schedule.
 * system.ScheduledTrigger - A common ItemSchema available in all communities. Items of this type can cause Callable Functions to be executed based on date interval filters that can be applied to the data of a given item type.
+* system.ScheduledTask - A common ItemSchema available in all communities. Items of this type can cause Callable Functions to be executed based on a static schedule.
+
 
 ## Callable Function Details
 
@@ -16,7 +17,7 @@ Currently we support callable functions defined in Node.js.  When creating a cal
 ### Deployment Limits
 
 * The maximum size of any Callable Function deployment package (.jar/.zip file) is 50MB.
-* The maximum size of code and dependencies (uncompresses .jar / .zip) is 250MB.
+* The maximum size of code and dependencies (uncompressed .jar / .zip) is 250MB.
 
 ### Resource Limits
 
@@ -91,7 +92,6 @@ The following references can be made from context:
 * context.response.delete - an array of items that should be deleted as a result of the function execution
 * context.api - the collection of common functions defined in LDSApi.js that wrap Liquid Server api calls
 * context.succeed() - the function to be called when processing is done
-* context.failed() - the function to be called if processing is complete but has failed in some way TODO perhaps not include this, don't really know what happens if this is used
 
 #### Example
 Here is a quick example with comments to help demonstrate what has been defined so far, and then below we will dive deeper into how this is all configured.
@@ -275,7 +275,7 @@ The most important fields on system.Trigger for configuring a callable function 
 
 * name - required field, the primary key of the Trigger schema, must be unique and should be descriptive in regards to what this trigger is for
 * itemType - the type of item that this Trigger responds to. Must reference an item type with an existing Schema.
-* triggerFunction - references the name of the CallableFunction that this Trigger item will call in response to item updates of the specified itemType.  Must reference an existing Callable Function name as can be viewed in the Callable Function panel in Mission Control
+* triggerFunction - references the name of the Callable Function that this Trigger item will call in response to item updates of the specified itemType.  Must reference an existing Callable Function name as can be viewed in the Callable Function panel in Mission Control
 * enabled - a boolean field dictating whether the trigger is enabled or not.  Callable functions will only be executed if enabled is set to true
 
 These 4 fields are the minimum necessary to have a working Trigger execute a Callable Function.
@@ -300,13 +300,13 @@ Here is a quick example of a system.Trigger item to demonstrate what has been de
   "data": {
     "name": "ContactInviteTrigger",
     "itemType": "Contact",
-    "triggerFunction": "ContactInviteTrigger",
+    "triggerFunction": "ContactInvite",
     "enabled": true
   }
 }
 ```
 
-This example shows a Trigger item, with name "ContactInviteTrigger", that acts on items of type "Contact", with triggerFunction set to "ContactInviteTrigger".  Since enabled is set to true, what this means is, every time an item of type Contact is created, updated, or deleted, Liquid Server will execute the Callable Function named ContactInviteTrigger.  The new and previous versions of the Contact item that was updated will be sent to the ContactInviteTrigger function as input. The new and previous version of the Contact item can be referenced in the javascript code as context.event.triggerItem.newVersion and context.event.triggerItem.previousVersion, respectively.
+This example shows a Trigger item, with name "ContactInviteTrigger", that acts on items of type "Contact", with triggerFunction set to "ContactInvite".  Since enabled is set to true, what this means is, every time an item of type Contact is created, updated, or deleted, Liquid Server will execute the Callable Function named ContactInvite.  The new and previous versions of the Contact item that was updated will be sent to the ContactInvite function as input. The new and previous version of the Contact item can be referenced in the javascript code as context.event.triggerItem.newVersion and context.event.triggerItem.previousVersion, respectively.
 
 Now that we see how a simple example works, we will further define how to use itemFilterse, relatedItems and parameters, and then show a more complex example.
 
@@ -321,7 +321,7 @@ Here is an example of an itemFilter.
       "contactType": "Supplier"
     }
 ```
-This means that when an item of the corresponding itemType for the Trigger is updated, if it does not have fields in its data matching sendUserInvite = true, and contactType = Supplier, no Callable Function will be executed.  If it does have data that matches those fields, an execution of the CallableFunction will occur.
+This means that when an item of the corresponding itemType for the Trigger is updated, if it does not have fields in its data matching sendUserInvite = true, and contactType = Supplier, no Callable Function will be executed.  If it does have data that matches those fields, an execution of the Callable Function will occur.
 
 In general, we want to apply itemFilters to our Triggers that will limit the number of calls made to Callable Functions as much as possible.  It is true that such filtering can be done within the java script logic of the Callable Function that you define.  In function.js at the beginning of handleEvent, you could put your own logic there that says if sendUserInvite is not true, and contactType is not equal to "Supplier" return immediately.  
 
@@ -433,10 +433,10 @@ Using names on the RelatedItems block can be useful for more descriptively descr
 
 In this example which is very similar to our first example, each of the RelatedItems blocks has a name specified.  You'll also notice that 2 of the RelatedItems blocks have itemType set to Account with different relationshipPaths defined for each.  In this case setting the name value on the block is required to distinguish between them.  In javascript code, you would refer to the four arrays of relatedItems in order as:
 
-context.event.relatedItems.Destination - array of Site items
-context.event.relatedItems.OEM - array of Account items found using the path ShipmentToMaterial.MaterialToProviderAccount
-context.event.relatedItems.Supplier - array of Account items found using the path ShipmentToMaterial.MaterialToSupplierAccount
-context.event.relatedItems.Materials - array of Material items
+* context.event.relatedItems.Destination - array of Site items
+* context.event.relatedItems.OEM - array of Account items found using the path ShipmentToMaterial.MaterialToProviderAccount
+* context.event.relatedItems.Supplier - array of Account items found using the path ShipmentToMaterial.MaterialToSupplierAccount
+* context.event.relatedItems.Materials - array of Material items
 
 #### parameters
 
@@ -463,16 +463,18 @@ By setting parameters on a Trigger item, you are defining some static input that
 }
 ```
 
-When the ContactInviteTrigger CallableFunction is executed from this example Trigger, the javascript code will be able to reference these parameters from
+When the ContactInviteTrigger Callable Function is executed from this example Trigger, the javascript code will be able to reference these parameters from
 
-context.event.parameters.param1 and
-context.event.parameters.param2
+* context.event.parameters.param1 and
+* context.event.parameters.param2
 
 and they will be set to the values defined in the Trigger item.  These parameters can be used to control certain logic within your Callable Function, and rather than hardcoding values, you can pass them in as parameters.  The parameters can then be adjusted through updates to the Trigger item, without actually touching the Callable Function code.  
 
- possible use for this is you may want to make function calls in a DEV environment with different parameters than what you would use to call it in a QA or PROD environment.  In this way the same function can behave differently in different environments due to the parameters that are passed in.
+A possible use for this is you may want to make function calls in a DEV environment with different parameters than what you would use to call it in a QA or PROD environment.  In this way the same function can behave differently in different environments due to the parameters that are passed in. 
  
- #### Example Trigger using all of the above
+See https://github.com/LiquidAnalytics/ld-api-examples/wiki/Item-Environments-List for more information on how to override an item to have different values in different environments.
+
+#### Example Trigger using all of the above
 
 ```
 {
@@ -514,24 +516,26 @@ The above Trigger would execute the Callable Function ContactInviteTrigger if a 
 
 If all of the above criteria does not match, nothing will happen. If it does match, a call to ContactInviteTrigger will be made.  The Contact item itself will be accessible in javascript through 
 
-context.event.triggerItem.newVersion and 
-context.event.triggerItem.previousVersion
+* context.event.triggerItem.newVersion and 
+* context.event.triggerItem.previousVersion
 
-The related User items found using relationship path ContactToUser will be accessible through context.event.relatedItems.RelatedUsers  
+The related User items found using relationship path ContactToUser will be accessible through 
+
+* context.event.relatedItems.RelatedUsers  
 
 The parameter values will be sent to the Callable Function and can be referenced as 
 
-context.event.parameters.param1 and
-context.event.parameters.param2
+* context.event.parameters.param1 and
+* context.event.parameters.param2
 
-###I
+###system.ScheduledTrigger
 
 system.ScheduledTrigger is a common schema available in every community.  ScheduledTrigger items dictate Callable Functions that should be executed based on when the current date passes some delta from the date field on an item.
 
 A simple example to better explain this concept is, imagine we have Product items that have a date field called expirationDate.  We want some Callable Function to execute when the current date is within one month of any given products expirationDate, in order to warn the users that a Product is expiring soon.  This can be configured with ScheduledTriggers.
 
 ####ScheduledTrigger vs. Trigger
-The main difference between ScheduledTriggers and Triggers is, Triggers are used to execute CallableFunctions at the moment some Item is created/updated/deleted.  A ScheduledTrigger does not need an item to be updated in order to execute, it identifies items that should lead to a Callable Function execution based on the Date Interval Filter specified, and schedules them to execute at the right time.
+The main difference between ScheduledTriggers and Triggers is, Triggers are used to execute Callable Functions at the moment some Item is created/updated/deleted.  A ScheduledTrigger does not need an item to be updated in order to execute, it identifies items that should lead to a Callable Function execution based on the Date Interval Filter specified, and schedules them to execute at the right time.
 
 The system.ScheduledTrigger schema is defined as follows:
 
@@ -613,7 +617,7 @@ The most important fields on system.ScheduledTrigger for configuring a callable 
 
 * name - required field, the primary key of the ScheduledTrigger schema, must be unique and should be descriptive in regards to what this trigger is for
 * itemType - the type of item that this ScheduledTrigger is based off of. Must reference an item type with an existing Schema.
-* callableFunction - references the name of the CallableFunction that this ScheduledTrigger item will execute.  Must reference an existing Callable Function name as can be viewed in the Callable Function panel in Mission Control
+* callableFunction - references the name of the Callable Function that this ScheduledTrigger item will execute.  Must reference an existing Callable Function name as can be viewed in the Callable Function panel in Mission Control
 * enabled - a boolean field dictating whether the trigger is enabled or not.  Callable functions will only be executed if enabled is set to true
 * dateIntervalFilters - a list of DateIntervalFilter blocks, used to define the date fields of the itemType that we will be basing the execution schedule of the Callable Function on
 * cooldownTime - The amount of time that must pass before the same item can be used for execution of the Callable Function
@@ -707,7 +711,7 @@ Note that since intervalStartDelta is set to 0, the timeUnit specified does not 
 ...
 ```
 
-This filter would mean that a Product item would be applicable to run when expirationDate > currentDate + 10 days.  This means any Product with expirationDate is greater than 10 days from current time is applicable to run.
+This filter would mean that a Product item would be applicable to run when expirationDate > currentDate + 10 days.  This means any Product with expirationDate greater than 10 days from current time is applicable to run.
 
 If a Product has expiration date of 2030-06-20 00:00:00. It would pass this DateIntervalFilter from now until 2030-06-10 00:00:00.  After that point in time, the expiration Date is no longer greater than currentDate + 10 days, and it would no longer pass the date interval filter for all time going forward.
 
@@ -770,7 +774,7 @@ If a Product has expiration date of 2030-06-10 00:00:00, the product would be ap
 Note that there is a difference between not specifying an intervalStart/EndDelta, and specifying the delta to 0.  If it is not specified, that means the interval filter is not bound by the Start/End.  If it is specified as 0, that means that the interval filter is bound by a Start/End of currentDate.
 
 #### Valid DateIntervalFilters
-For a DateIntervalFilter to be valid it must meet the followint criteria:
+For a DateIntervalFilter to be valid it must meet the following criteria:
 
 * timeUnit must not be null, and must be set to a valid value
 * one of intervalStartDelta or intervalEndDelta must be specified
@@ -784,7 +788,14 @@ DateIntervalFilters is an array, so multiple DateIntervalFilters can be defined 
 #### Cooldown Time
 Due to the nature of DateIntervalFilters, a given item may be continuously applicable to run during a given time range.  In DateIntervalFilter example 1 above, we said that a Product with expirationDate of 2030-06-01 00:00:00 would be applicable to run for all time from now until 2030-06-01.  Since the item is continuously applicable to run, we need a way to define how often the Callable Function should actually be executed for this item in that given time range.  This is what cooldownTime controls.
 
-cooldownTime along with cooldownTimeUnit, specifies how much time must pass between successive executions of a CallableFunction for a given item.
+cooldownTime along with cooldownTimeUnit, specifies how much time must pass between successive executions of a Callable Function for a given item.
+
+A valid cooldown time has
+
+* cooldownTime > 0
+* cooldownTimeUnit not null and set to a valid value.
+
+If cooldownTime is found to be invalid, a default cooldownTime of 1 day will be used.
 
 ##### Full ScheduledTrigger example
 ```
@@ -801,18 +812,18 @@ cooldownTime along with cooldownTimeUnit, specifies how much time must pass betw
     “dateIntervalFilters”: [
     {
     	“dateFieldName”:”expirationDate”,
-		“intervalStartDelta”: 0,
+		“intervalEndDelta”: 0,
 		“timeUnit”:”Day”
 	 },
 	 "cooldownTime": 1,
 	 "cooldownTimeUnit": "Month"
-]
+	]
   },
   
 }
 ```
 
-This ScheduledTrigger example means that, for any Product with expirationDate in the future (expirationDate > currentDate + 0), execute the CallableFunction ProductExpiration for that Product.  The Callable Function will not be executed more than 1 time per month for any individual Product.
+This ScheduledTrigger example means that, for any Product with expirationDate in the past (expirationDate < currentDate + 0), execute the Callable Function ProductExpiration for that Product.  The Callable Function will not be executed more than 1 time per month for any individual Product.
 
 
 #### Item Updates 
@@ -868,7 +879,7 @@ The system.ScheduledTask schema is defined as follows:
 The important fields on system.ScheduledTask for scheduling a callable function are
 
 * name - required field, the primary key of the ScheduledTask schema, must be unique and should be descriptive in regards to what this task is for
-* callableFunction - references the name of the CallableFunction that this ScheduledTaskwill call based on the schedule.  Must reference an existing Callable Function name as can be viewed in the Callable Function panel in Mission Control
+* callableFunction - references the name of the Callable Function that this ScheduledTaskwill call based on the schedule.  Must reference an existing Callable Function name as can be viewed in the Callable Function panel in Mission Control
 * cronExpression - a cron expression representing the schedule with which this ScheduledTask should execute the Callable Function. (See http://www.quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger for more information on cron expressions).
 * enabled - a boolean field dictating whether the ScheduledTask is enabled or not.  Callable functions will only be executed if enabled is set to true
 * parameters - same meaning as on system.Trigger, see above for details
@@ -897,9 +908,9 @@ This ScheduledTask will execute the Callable Function "HelloWorld" every 6 hours
 
 Since ScheduledTasks do not execute Callable Functions with regards to an item, in the javascript code, 
 
-context.event.triggerItem.newVersion,
-context.event.triggerItem.previousVersion, and
-context.event.triggerItem.relatedItems
+* context.event.triggerItem.newVersion
+* context.event.triggerItem.previousVersion
+* context.event.triggerItem.relatedItems
 
 will always be unpopulated.  Since no data, other than parameters, is automatically sent to the Callable Function for a ScheduledTask, it is likely that any non trivial ScheduledTask based Callable Function would need to make use of Liquid Server apis in order to gather some data in order to accomplish useful work.
 
@@ -913,10 +924,10 @@ Open up the FunctionCallLog item blotter in Mission Control, and by filtering on
 Examining an individual functionCallLog, you can see the request sent to and the response received from the Callable Function execution.  You can also see any logs that may have occurred throughout the execution of the Callable Function.  
 
 ###Item History
-For ScheduledTriggers and Triggers, any time an item leads to the execution of a CallableFunction, a history entry is recorded for that item with state = "SendintToApplication" and applicationInterface set to the name of the Trigger or ScheduledTrigger.
+For ScheduledTriggers and Triggers, any time an item leads to the execution of a Callable Function, a history entry is recorded for that item with state = "SendintToApplication" and applicationInterface set to the name of the Trigger or ScheduledTrigger.
 
 In this picture we can see the selected Project was used to execute a Callable Function by a ScheduledTrigger named "Test1" 2 separate times.
 
-![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/CallableFunctions6.png)
+![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/CallableFunctions7.png)
 
 This is not applicable for ScheduledTasks as those are not initiated by an individual item.
