@@ -914,6 +914,15 @@ Since ScheduledTasks do not execute Callable Functions with regards to an item, 
 
 will always be unpopulated.  Since no data, other than parameters, is automatically sent to the Callable Function for a ScheduledTask, it is likely that any non trivial ScheduledTask based Callable Function would need to make use of Liquid Server apis in order to gather some data in order to accomplish useful work.
 
+## Multiple Triggers, ScheduledTriggers and ScheduledTasks per Callable Function
+Due to the way our Trigger, ScheduledTrigger and ScheduledTask schemas are defined, the name of the Trigger or Task is stored separately from where we store the name of the Callable Function that the Trigger or Task will execute. Name is the primary key on these schemas, and so it is possible to have multiple Trigger or Task items defined that will all call the same Callable Function.
+
+![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/CallableFunctions8.png)
+
+In this example, two separate Triggers reference the same Callable Function called "InsightTrigger".  The Triggers are actually based on different item types as well, one Trigger is for items of type ScanCode, the other for Material items.  This means that the InsightTrigger Callable Function is handling items of multiple type.
+
+It is possible for a single Callable Function to be references by multiple Trigger, ScheduledTrigger and ScheduledTask items, with varied ItemTypes and relatedItems applied to each individual Trigger.  Of course the logic of such a Callable Function would have to handle a large number of scenarios in this case.  Depending on the circumstances, it may or may not be logical to define a single Callable Function to handle so many scenarios versus dividing it into multiple smaller Callable Functions, but it is possible.
+
 ##Monitoring and Viewing Callable Function execution in Mission Control
 
 ###Function Call Log
@@ -931,3 +940,18 @@ In this picture we can see the selected Project was used to execute a Callable F
 ![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/CallableFunctions7.png)
 
 This is not applicable for ScheduledTasks as those are not initiated by an individual item.
+
+## Package Creation / Deployment
+
+### Callable Functions in Packages
+Whenever a package is created within a community, all the Callable Functions that exist in the community are automatically added to the package.
+
+If you promote a package that contains callable functions from DEV to QA, or QA to PROD, those callable functions will automatically become available for use in the new environment.
+
+### Trigger, ScheduledTrigger and ScheduledTasks in Packages
+In order for Trigger, ScheduledTrigger, and ScheduledTask items to be included as part of the package, they must be added to communityConfig.completeConfigData, the same as any other item type.  Once they are specified in communityConfig, they will be a part of any package created going forward.
+
+### No Conflict Between Environments and Communities
+When you promote a Callable Function from DEV to QA, both environments will have a Callable Function with the same name existing.  Even though they have the same name, they are stored separate from each other.  Once you have promoted a Callable Function to QA, you can continue to make further updates to it in Dev, and these changes will not affect QA until a new package is created and it is deployed to QA.  
+
+This similarly applies if two separate communities have a Callable Function defined with the same name.  They are stored separately and modifying the Callable Function in one community will have no affect on the Callable Function in the other community.
