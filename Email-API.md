@@ -97,3 +97,11 @@ resp = requests.post('https://ldcloud-dev.liquidanalytics.com/ls/api/email/email
                 "model": modelStr
         })
 ```
+
+## Server Responses
+
+If the email was sent successfully, an http 200 response will be returned, with body of "Email Sent".
+
+If the email could not be sent for some reason, A 500 error will be returned, the body will have additional information on why the email could not be sent.  Some reasons an email will not be sent, is a malformed email address provides for the to, cc, or bcc parameters.
+
+Note: If a properly formed email address is provided, however the email address is not actually in use, a 200 response will still be returned.  Synchronously detecting that an email address is not actually valid is outside the scope of this API.
