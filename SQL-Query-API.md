@@ -15,7 +15,10 @@ The sqlQuery api is a way to send custom queries to be run directly on the sql d
         * When itemType is specified, results will be returned in Item format
         * If specifying itemType, the query issued must include an h_id column that is selected from the table that corresponds to the specified itemType
     3. faultBlocks (optional)
-        * boolean representing whether or not  want blocks on the item faulted in automatically  
+        * boolean representing whether or not want blocks on the item faulted in automatically  
+        * Only used if itemType is specified, otherwise it is ignored
+    4. history (optional)
+        * boolean representing whether the query is for a history table.  If you query a history table and do not set this properly, number of entries returned and faulting of history blocks will not work properly
         * Only used if itemType is specified, otherwise it is ignored
 
 ##Examples
