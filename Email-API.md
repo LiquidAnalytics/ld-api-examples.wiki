@@ -4,7 +4,7 @@
 
 The email API is a way to send emails through Liquid Server. All emails sent through this API are subject to the restrictions imposed by our Amazon SES settings, and a given communities environmentConfig.
 
-i.e. you cannot use the Email API to spoof emails from arbitrary addresses, or to send emails to addresses to domains that are not allowed through environmentConfig.
+i.e. you cannot use the Email API to spoof emails from arbitrary addresses, or to send emails to addresses that belong to domains that are not allowed through environmentConfig.
 
 Two API's are provided for use.  
 
