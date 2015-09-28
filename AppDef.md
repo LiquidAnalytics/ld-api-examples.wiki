@@ -13,7 +13,7 @@ An Appdef looks like the examples shown below.
 2. The image shown below is the latest look of the AppDef block. It is used in almost all the communities e.g. Daltile, Automotive, GES etc.Initially we just see the first AppDef near the hamburger menu like the first image below and touching the hamburger menu we see all the AppDef like in the second image below.  
 ![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/AppDef2a.png)
 
-![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/AppDef2b.png)
+> ![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/AppDef2b.png)
 
 ## Steps To Configure AppDef
 ### Create the Appdef item.
