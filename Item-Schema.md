@@ -67,7 +67,7 @@ Each field can have the following properties. Properties in bold are REQUIRED. A
 
 ## Field Data Types
 
-See [Item Field Data Types]
+See [Item Field Data Types](https://github.com/LiquidAnalytics/ld-api-examples/wiki/Item-Field-Data-Types)
 
 
 ## Item header.id generation
