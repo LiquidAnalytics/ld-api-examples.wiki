@@ -28,3 +28,7 @@ Use [[JSON Transactions Interface]] to allow LD to submit transactions against n
 ## Summiting Batch Import Jobs
 
 Use [[Batch  Import and Export]] to submit batch import jobs to Liquid Decisions.
+
+## Configuring Insight Pop using Mission Control
+
+User [[InsightPop]] to get the basic information of how to use Mission control and how to configure application using Mission Control.
