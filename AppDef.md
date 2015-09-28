@@ -35,12 +35,15 @@ The user can change the background Image the label on the InfoCard but not the f
 
 ## Some common mistakes related to AppDef
 
-### Could not see label on title bar or hamburger menu 
+### Could not see label on hamburger menu or it is incorrect?
 Check the label of the AppDef Item.
 
-### On clicking the Appdef nothing happens
+## Could not see the label on Title bar or it is incorrect?
+Check the Card item of that AppDef.
+
+### On clicking the Appdef nothing happens?
 1. Check the liquid Insight Pop item of the card 
 2. And also Card of the appdef item.
 
-### AppDef Items are not in proper Order
+### AppDef Items are not in proper Order?
 Go to Appdef and change the sort order of the required items. 
