@@ -7,5 +7,5 @@
 
 ##Basic Information about the AppDef
 1. An Appdef looks like the examples shown below.
-   This is version of AppDef are currently used in Glazers, CSG only.
+This is version of AppDef are currently used in Glazers, CSG only.
    ![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/AppDef1.png)
