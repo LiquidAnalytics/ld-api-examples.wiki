@@ -24,14 +24,12 @@ List of gadgetClass for the appDef item is given below:
 4. LDCRelationshipsGadget: is used to have an appdef that displays the information about the community its schema, groups, users, roles, various levels etc
 5. LDCLibraryGadget: is a media library where user can view images, documents, Quotes, available videos, etc.
 6. LDCCartGadget: is used for samples orders or quotes.
-## 
 
+## 
 LiquidInsightPop with liquidInsightPopType should be “InfoCard”
 ## 
-
 Touching on an InfoCard you can either go to a DataGrid or a PivotReport.
 ## 
-
 The user can change the background Image the label on the InfoCard but not the font Style and Font Color.
 
 ## Some common mistakes related to AppDef
