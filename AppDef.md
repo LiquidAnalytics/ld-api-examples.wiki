@@ -7,6 +7,7 @@
 
 ##Basic Information about the AppDef
 An Appdef looks like the examples shown below.
+###
 1. This is version of AppDef are currently used in Glazers, CSG only.
 ![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/AppDef1.png)
 2. This is the latest look of the AppDef block that is used in almost all the communities e.g. Daltile, Automotive, GES etc.Initially we just see the first AppDef near the hamburger menu like the first image below and touching the hamburger menu we see all the AppDef like in the second image below.  
@@ -16,6 +17,7 @@ An Appdef looks like the examples shown below.
 ## Steps To Configure AppDef
 ### Create the Appdef item.
 List of gadgetClass for the appDef item is given below:
+###
 1. LDCLaunchPadaGadget: is used for displaying notification and latest updates in the applications
 2. LDCInsightPopGadget: is for configuring and displaying insightPop items.
 3. LDCWebAppGadget: is to connect the application with the available related web pages.
