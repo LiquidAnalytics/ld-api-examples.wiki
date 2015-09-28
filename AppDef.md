@@ -6,6 +6,36 @@
 3. Touching each of them would go to a [[Cards]] or [[DataGrid]] or a [[PivotReport]]. 
 
 ##Basic Information about the AppDef
-1. An Appdef looks like the examples shown below.
-This is version of AppDef are currently used in Glazers, CSG only.
-   ![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/AppDef1.png)
+An Appdef looks like the examples shown below.
+1. This is version of AppDef are currently used in Glazers, CSG only.
+![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/AppDef1.png)
+2. This is the latest look of the AppDef block that is used in almost all the communities e.g. Daltile, Automotive, GES etc.Initially we just see the first AppDef near the hamburger menu like the first image below and touching the hamburger menu we see all the AppDef like in the second image below.  
+![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/AppDef2a.png)
+![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/AppDef2b.png)
+
+## Steps To Configure AppDef
+### Create the Appdef item.
+List of gadgetClass for the appDef item is given below:
+1. LDCLaunchPadaGadget: is used for displaying notification and latest updates in the applications
+2. LDCInsightPopGadget: is for configuring and displaying insightPop items.
+3. LDCWebAppGadget: is to connect the application with the available related web pages.
+4. LDCRelationshipsGadget: is used to have an appdef that displays the information about the community its schema, groups, users, roles, various levels etc
+5. LDCLibraryGadget: is a media library where user can view images, documents, Quotes, available videos, etc.
+6. LDCCartGadget: is used for samples orders or quotes.
+
+### LiquidInsightPop with liquidInsightPopType should be “InfoCard”
+ 
+### Touching on an InfoCard you can either go to a DataGrid or a PivotReport.
+### The user can change the background Image the label on the InfoCard but not the font Style and Font Color.
+
+## Some common mistakes related to AppDef
+
+### Could not see label on title bar or hamburger menu 
+Check the label of the AppDef Item.
+
+### On clicking the Appdef nothing happens
+1. Check the liquid Insight Pop item of the card 
+2. And also Card of the appdef item.
+
+### AppDef Items are not in proper Order
+Go to Appdef and change the sort order of the required items. 
