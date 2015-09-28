@@ -38,7 +38,7 @@ The user can change the background Image the label on the InfoCard but not the f
 ### Could not see label on hamburger menu or it is incorrect?
 Check the label of the AppDef Item.
 
-## Could not see the label on Title bar or it is incorrect?
+### Could not see the label on Title bar or it is incorrect?
 Check the Card item of that AppDef.
 
 ### On clicking the Appdef nothing happens?
