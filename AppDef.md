@@ -17,13 +17,12 @@ An Appdef looks like the examples shown below.
 ## Steps To Configure AppDef
 ### Create the Appdef item.
 1. List of gadgetClass for the appDef item is given below:
-## 
-a. LDCLaunchPadaGadget: is used for displaying notification and latest updates in the applications
-b. LDCInsightPopGadget: is for configuring and displaying insightPop items.
-c. LDCWebAppGadget: is to connect the application with the available related web pages.
-d. LDCRelationshipsGadget: is used to have an appdef that displays the information about the community its schema, groups, users, roles, various levels etc
-e. LDCLibraryGadget: is a media library where user can view images, documents, Quotes, available videos, etc.
-f. LDCCartGadget: is used for samples orders or quotes.
+1a. LDCLaunchPadaGadget: is used for displaying notification and latest updates in the applications
+1b. LDCInsightPopGadget: is for configuring and displaying insightPop items.
+1c. LDCWebAppGadget: is to connect the application with the available related web pages.
+1d. LDCRelationshipsGadget: is used to have an appdef that displays the information about the community its schema, groups, users, roles, various levels etc
+1e. LDCLibraryGadget: is a media library where user can view images, documents, Quotes, available videos, etc.
+1f. LDCCartGadget: is used for samples orders or quotes.
 2. LiquidInsightPop with liquidInsightPopType should be “InfoCard”
 3. Touching on an InfoCard you can either go to a DataGrid or a PivotReport.
 4. The user can change the background Image the label on the InfoCard but not the font Style and Font Color.
