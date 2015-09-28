@@ -8,9 +8,9 @@
 ##Basic Information about the AppDef
 An Appdef looks like the examples shown below.
 ###
-1. This is version of AppDef are currently used in Glazers, CSG only.
+1. This is the old version of viewing the AppDef block.
 ![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/AppDef1.png)
-2. The image shown below is the latest look of the AppDef block. It is used in almost all the communities e.g. Daltile, Automotive, GES etc.Initially we just see the first AppDef near the hamburger menu like the first image below and touching the hamburger menu we see all the AppDef like in the second image below.  
+2. The image shown below is the latest look of the AppDef block. It is used in most of existing the communities. Initially we just see the first AppDef near the hamburger menu like the first image below and touching the hamburger menu we see all the AppDef like in the second image below.  
 ![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/AppDef2a.png)
 
 ![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/AppDef2b.png)
