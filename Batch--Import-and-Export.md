@@ -136,6 +136,7 @@ OAuth2 Access Token
 |notificationEmail|Optional: An email address that will be updated with the jobs' status|
 |itemType| Item type as per LD schema that the job will be exporting|
 |contentType| The format of the file that the data will be exported to {'application/json','text/plain'}|
+|rowHeader| By setting to true the CSV export file will contain a header row with the name of the exported fields|
 |template|Optional: The velocity template to be used to convert from the Item JSON to CSV format|
 |sqlQuery| Optional*: A SQL query that's result set yields the data to be exported|
 |filters**|Optional*: Set of filters will be applied and only Items matching the filters will be exported|
