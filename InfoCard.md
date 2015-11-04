@@ -27,4 +27,4 @@
 
 ###Unable to find InsightPop Item
 1. Clicking on an InfoCard gives the error shown below indicates that Either the Card/DataGrid/Pivot Report does not exist or one has misspelled it while configuring InfoCard.So check The InsightPopId of the dataGrid, actionInsightPopId of LiquidInsightPop, and actionInsightPopId of InfoCard.
-<img src="https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/InfoCard3.png" width="200">
+<img src="https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/InfoCard3.png" width="300">
