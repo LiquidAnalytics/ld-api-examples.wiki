@@ -23,7 +23,7 @@
 ###Blank InfoCard
 1. If you see a blank InfoCard like shown below. That indicates the associated InfoCard is not Created. 
 
-![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/InfoCard2.png)
+   ![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/InfoCard2.png)
 
 ###Unable to find InsightPop Item
 1. Clicking on an InfoCard gives the error shown below indicates that Either the Card/DataGrid/Pivot Report does not exist or one has misspelled it while configuring InfoCard.So check The InsightPopId of the dataGrid, actionInsightPopId of LiquidInsightPop, and actionInsightPopId of InfoCard.
