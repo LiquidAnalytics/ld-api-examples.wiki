@@ -7,7 +7,7 @@
 ##Basic Information about Card
 1. Card is a window in the app where we can see various info cards and other insight pop configurations.
 2. Card with the label Community Management and Insight looks like the example shown below and can have many such insight pop Configurations.
-![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/Card1.png)
+<img src="https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/Card1.png" width = "350">
 
 ##Steps To Configure a Card
 1. LiquidInsightPop with liquidInsightPopType should be “Cards”
