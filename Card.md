@@ -4,7 +4,7 @@
 2. An Appdef Is always found in a Title of the app(Older version) or in the Hamburger Menu.
 3. Touching each of them would go to a Cards or [[DataGrid]] or a [[Pivot Report]].
 
-##Basic Information about Cards
+##Basic Information about Card
 1. Card is a window in the app where we can see various info cards and other insight pop configurations.
 2. Card with the label Community Management and Insight looks like the example shown below and can have many such insight pop Configurations.
 ![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/Card1.png)
@@ -15,7 +15,7 @@
   1. insightPopId same as liquidInsightPop item.
   2. label is a statement. 
 
-##Some common mistakes related to InfoCard
+##Some common mistakes related to Card
 ###Could not see Card label
 1. Go to Card and check the label.
 
