@@ -1,12 +1,12 @@
 #Pivot Report Configuration
 ##Description/Overview
 1. This is the specification for the Configuration of PivotReport.
-2. A PivotReport Is always found on clicking an [[InfoCard]] or [[Dashboard Cards]] or from a Hamburger menu([[AppDef]]).
+2. A PivotReport Is always found on clicking an [[InfoCard]] or [[Dashboard Card]] or from a Hamburger menu([[AppDef]]).
 
 ##Basic Information about the PivotReport
 1. A PivotReport looks like the example shown below. 
-<img src="https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/PivotReport1.png" width = "350">
-2. As seen in the image above the screen is divided in 3 parts where left upper corner is a [[Dashboard Cards]] (will be blank if pivotReport is coming from an [[InfoCard]].), Upper right corner is a pivot bar chart, and lower half is the pivot table/[[DataGrid]]
+<img src="https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/PivotReport1.png" width = "450">
+2. As seen in the image above the screen is divided in 3 parts where left upper corner is a [[Dashboard Card]] (will be blank if pivotReport is coming from an [[InfoCard]].), Upper right corner is a pivot bar chart, and lower half is the pivot table/[[DataGrid]]
 
 ##Steps to Configure Pivot Report
 1. LiquidInsightPop with liquidInsightPopType should be “PivotReport”
