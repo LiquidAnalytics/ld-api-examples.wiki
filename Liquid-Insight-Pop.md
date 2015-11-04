@@ -10,8 +10,8 @@
 ##Steps To Configure a Liquid Insight Pop
 1. To create an item of Type Liquid Insight Pop one must have a unique InsightPopId.
 2. InsightPopType of an item should be as follows:-
-2.1. DataGrid if item type is DataGridDef. And insightPopId = dataGridDefId.
-2.2. InfoCard, Cards, DialCards, KVCard, DashboardInfoCard, PivotReport, TwoColumnKPICard, ThreeColumnKPICard, FourColumnKPICard should be same as their itemType.
+1. DataGrid if item type is DataGridDef. And insightPopId = dataGridDefId.
+2. InfoCard, Cards, DialCards, KVCard, DashboardInfoCard, PivotReport, TwoColumnKPICard, ThreeColumnKPICard, FourColumnKPICard should be same as their itemType.
 3. ActionInsightPopId is required for all configuration items except DataGrid and Cards.
 4. ParentInsightPopId is required for all configuration items except DataGrid and PivotReport.
 5. Sort Order is required unless one does mind any sort order.
