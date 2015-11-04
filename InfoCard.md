@@ -5,7 +5,7 @@
 
 ##Basic Information about InfoCard
 1. An InfoCard looks like the example shown below.
-![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/InfoCard1.png width="20")
+<img src="https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/InfoCard1.png" width="20">
 2. Touching on an InfoCard you can either go to a [[Card]], [[DataGrid]] or a [[Pivot Report]].
 3. The user can change the background Image the label on the InfoCard but not the font Style and Font Color.
 
