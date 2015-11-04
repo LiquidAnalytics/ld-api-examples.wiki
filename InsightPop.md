@@ -22,7 +22,7 @@ Use [[Function]] for steps to create Function or to find some common mistakes wh
 Use [[Detail Form]] for steps to create Detail Form or to find some common mistakes while configuration.
 
 ## Configure Dashboard Cards using Mission Control
-Use [[Dashboard Cards]] for steps to create Dashboard Cards or to find some common mistakes while configuration.
+Use [[Dashboard Card]] for steps to create Dashboard Cards or to find some common mistakes while configuration.
 
 ## Configure Pivot Report using Mission Control
 Use [[Pivot Report]] for steps to create Pivot Report or to find some common mistakes while configuration.
