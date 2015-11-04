@@ -19,8 +19,10 @@
 ###Could not see InfoCard
 1. Then go to MC and do Send To Device on the InfoCard item
 2. Or the LiquidInsightPop Item for that InfoCard does not exist. 
+
 ###Blank InfoCard
 1. If you see a blank InfoCard like shown below. That indicates the associated InfoCard is not Created. 
+
 ![](https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/InfoCard2.png)
 
 ###Unable to find InsightPop Item
