@@ -6,7 +6,7 @@
 ##Basic Information about the PivotReport
 1. A PivotReport looks like the example shown below. 
 
-<img src="https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/PivotReport1.png" width = "450">
+    <img src="https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/PivotReport1.png" width = "450">
 2. As seen in the image above the screen is divided in 3 parts where left upper corner is a [[Dashboard Card]] (will be blank if pivotReport is coming from an [[InfoCard]].), Upper right corner is a pivot bar chart, and lower half is the pivot table/[[DataGrid]]
 
 ##Steps to Configure Pivot Report
