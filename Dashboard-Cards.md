@@ -15,7 +15,8 @@
   2. Create a DashboardInfoCard item where dashboardInfoCardId = canvasCardId (dashboard.card1), functionId (dashboard.card1), title as required (eg Card 1), and subtitle (eg currentYear() “ - ” currentMonth())
   3. Create a Function item where functionId = DashboardInfoCard.functionId (dashboard.card1), functionType = "/Function/functionType[RDSQuery]”, itemType = “KeyValue”, and function = a sql Query which would have values for h_id, h_clientId, key, and value (eg xx as h_id, yy as h_clientId, zz as key, and abc as value).
 3. as seen in the eg below this Dashboard InfoCard displays the Sales Quotes amount for July 2015.
-<img src="https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/DashboardCard1.png" width="300"> 
+
+    <img src="https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/DashboardCard1.png" width="300"> 
 
 ###KVCard
 1. The KVcard has a title and various key value pairs on the Card. 
@@ -24,7 +25,8 @@
   2. Create a KVCard item where kvCardId = canvasCardId (dashboard.card2), functionId (dashboard.card2), title as required (eg Card 2), and subtitle (eg currentYear() “ - ” currentMonth())
   3. Create a Function item where functionId = KVCard.functionId (dashboard.card2), functionType = "/Function/functionType[RDSQuery]”, itemType = “KeyValue”, and function = a sql Query which would have values for h_id, h_clientId, key, and value (eg xx as h_id, yy as h_clientId, zz as key, and abc as value) and repeat the same fields joined by Union all of get various rows in the cards (eg below has 3 rows so 1 set of values Union All 2nd set of values Union All 3rd set).
 3. Below the title then are sub parameters that is been considered eg Promotions and the count or values associated to it.
-<img src="https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/DashboardCard2.png" width="300"> 
+
+    <img src="https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/DashboardCard2.png" width="300"> 
 
 ###DialCard
 1. A Dial Card has a title and a gauge that starts with a min value and ends at max value. It displays 3 counts within the gauge Low, Target, and High (these are the expected values or the counts associated with goal). And in the center and on the gauge there will be actual achieved count been displayed. 
