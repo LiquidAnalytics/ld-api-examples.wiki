@@ -39,6 +39,7 @@
   2. Create a DialCard item where DialCardId = canvasCardId (dashboard.card3), functionId (dashboard.card3).
   3. Create a Function item where functionId = DialCard.functionId (dashboard.card3), functionType = "/Function/functionType[RDSQuery]”, itemType = “DialData”, and function = a sql Query which would have values for h_id, h_clientId, title, label, min, low, target, high, and max (eg aa as h_id, bb as h_clientId, cc as title, dd as label, 0 as min, 15 as low, 25 as target, 35 as high, and 50 as max).
 5. As seen in e.g. below there is a gauge that has a low of 15 projects, Target of 20 projects and High of 30 projects and for the current month only 2 new projects are been created. Since the value is less than low so the gauge is visible in Red.
+<img src="https://raw.githubusercontent.com/wiki/LiquidAnalytics/ld-api-examples/images/DashboardCard3.png" width="300"> 
 
 ##Some common mistakes related to Dashboard Cards
 ###Dial Gauge value does not exist.
