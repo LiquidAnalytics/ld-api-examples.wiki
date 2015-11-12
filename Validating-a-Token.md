@@ -28,3 +28,17 @@ The API returns:
 |401|The token is _not_ valid, the resource server should not perform the requested action and should inform the user|
 |all others|An error has occured and the resource server should not perform the requested action. The resource server should notify the user|
 
+## Authorization Server URLs
+
+### DEV
+
+`https://ldcloud-dev.liquidanalytics.com`
+
+### QA
+
+`https://ldcloud-qa.liquidanalytics.com`
+
+### PROD
+
+`https://ldcloud.liquidanalytics.com`
+
