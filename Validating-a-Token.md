@@ -4,7 +4,7 @@ A resource server needs to validate Liquid Platform OAuth 2.0 token in response 
 
 ## Flow
 
-1. The app makes an HTTP request to the resource server with `Authorization` header as [described in the RFC](https://tools.ietf.org/html/rfc6750#page-5). The header looks like this:
+The app makes an HTTP request to the resource server with `Authorization` header as [described in the RFC](https://tools.ietf.org/html/rfc6750#page-5). The header looks like this:
 
 | Header |	Example Value |
 |:-----:|:-----------------:|
@@ -13,7 +13,7 @@ A resource server needs to validate Liquid Platform OAuth 2.0 token in response 
 
 Note that the length and the shape of the token may change over time. The resource server should make no assumptions about how long or how it is generated.
 
-2. Before performing an action on behalf of the user, the resource server must validate the token. To do that it needs to perform an HTTP GET against `/ls/api/oauth2/validate` API and pass the Authorization header to the authorization server. For example, to do this in DEV environment do this:
+Before performing an action on behalf of the user, the resource server must validate the token. To do that it needs to perform an HTTP GET against `/ls/api/oauth2/validate` API and pass the Authorization header to the authorization server. For example, to do this in DEV environment do this:
 
 ```
 GET https://ldcloud-dev.liquidanalytics.com/ls/api/oauth2/validate
