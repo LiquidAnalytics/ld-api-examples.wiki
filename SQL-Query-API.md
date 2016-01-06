@@ -17,9 +17,11 @@ The sqlQuery api is a way to send custom queries to be run directly on the sql d
     3. faultBlocks (optional)
         * boolean representing whether or not want blocks on the item faulted in automatically  
         * Only used if itemType is specified, otherwise it is ignored
-    4. history (optional)
-        * boolean representing whether the query is for a history table.  If you query a history table and do not set this properly, number of entries returned and faulting of history blocks will not work properly
+    4. tableType (optional)
+        * possible valid values are Item, History, and Transaction. Represents whether the query is for the normal Item table, History table, or Transaction table.  If you query a history or transaction table and do not set this properly, number of entries returned and faulting of blocks may not work properly
         * Only used if itemType is specified, otherwise it is ignored
+    5. queryName (optional)
+    	  * String representing the name of the query. The purpose of setting this is to allow for the gathering and aggregating of runtime metrics for all queries submitted with the same name.  Metrics for each queryName can be viewed at a later time using the MetricType SQLQueryAPI.
 
 ##Examples
 
