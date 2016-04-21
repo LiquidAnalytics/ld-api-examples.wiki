@@ -22,23 +22,23 @@ For your QA servers, this would be:  [https://ldcloud-qa.liquidanalytics.com/mis
 
 Upon getting there you should see the button below:
 
-![](images/image47.png)
+![](mc-images/image47.png)
 
 Click "Launch Mission Control" and you should be prompted to download "missioncontrol.jnlp".  Download it and launch it.  You will then be presented with this prompt.
 
-![](images/image02.png)
+![](mc-images/image02.png)
 
 Click on the Open button. You will then be prompted with this screen, press the Run button
 
-![](images/image34.png)
+![](mc-images/image34.png)
 
 You will now be presented with the login screen.  
 
 Login with your assigned username and password and hit enter. Once the app validates your credentials it will prompt you to select a community, select your community that belongs to you and click Sign In. There will usually only be one to choose from for a customer. 
 
-![](images/image07.png)
+![](mc-images/image07.png)
 
-![](images/image06.png)
+![](mc-images/image06.png)
 
 Finally, Mission Control has launched. 
 
@@ -50,7 +50,7 @@ Finally, Mission Control has launched.
 
 Allows the MC user to explore what is currently in the db that represents that item type, and allows modification as well as seeing neighboring items
 
-The first thing is selecting the item of your choice.  Make sure you are in the Items section. Then click on the drop down near the top left area, click it and select the item (data table) of your choice and click on Add Blotter. This will open the data table in a grid for you to look at. If you want to always show up when you log back into MC, click on the Save Layout button.![](images/image15.png)![](images/image08.png)
+The first thing is selecting the item of your choice.  Make sure you are in the Items section. Then click on the drop down near the top left area, click it and select the item (data table) of your choice and click on Add Blotter. This will open the data table in a grid for you to look at. If you want to always show up when you log back into MC, click on the Save Layout button.![](mc-images/image15.png)![](mc-images/image08.png)
 
 As you can see with the screenshot above, this view shows you all the items available, with all the columns defined on the schema.  There are a couple of things you can do on this screen.
 
@@ -64,13 +64,13 @@ There are several ways you can find data in MC. You can filter down the selectio
 
 \* Note: There is a default limit of 500 that is located next to the Max Rows. If your search is more than that then you need to adjust this number so you can see all of the data. The maximum amount you can set it to is 10,000 records.
 
-![](images/image48.png)
+![](mc-images/image48.png)
 
 ## By User Id:
 
 * Where you see User Id, you can put in the username of the user that you want to see data entitled to them. 
 
-![](images/image36.png)
+![](mc-images/image36.png)
 
 \* Note: Entitled means that data is assigned and will display on their device.
 
@@ -78,7 +78,7 @@ There are several ways you can find data in MC. You can filter down the selectio
 
 * You can narrow the list for the username if there are more than one device that has that userid. You can search by a specific device Id that is given to you by the user for the user in question. You just need the first 5 characters of the users device id to identify it. This will show all data that is 
 
-![](images/image03.png)
+![](mc-images/image03.png)
 
 * if you remove the user id reference then you can't use the device Id option.
 
@@ -90,23 +90,23 @@ You can search by any available attribute in the schema, such as accountid, prod
 
 * Here we search for all users, where accountid = 1000002598
 
-![](images/image14.png)
+![](mc-images/image14.png)
 
 * Example 2:
 
 * use can search by orgpath like this orgpath = /Org/company\[1100\]salesOrg\[1100\]/plant\[1010\]
-* ![](images/image42.png)
+* ![](mc-images/image42.png)
 
 * Example 3:
 
 * name = BAYOU\*
-* ![](images/image45.png)
+* ![](mc-images/image45.png)
 
 * The operator for the filter can also be changed to be Not equal 
 
-![](images/image17.png)
+![](mc-images/image17.png)
 
-* The search criteria also supports Empty,Null, or Null or Empty by using the dropdown ![](images/image30.png)
+* The search criteria also supports Empty,Null, or Null or Empty by using the dropdown ![](mc-images/image30.png)
 
 \*Note: The data you are looking for is case sensitive everywhere.
 
@@ -117,7 +117,7 @@ You can search by any available attribute in the schema, such as accountid, prod
 ## Viewing Details
 
 * This can be done by double clicking on any row of an item. A screen like the one below will appear
-* ![](images/image33.png)
+* ![](mc-images/image33.png)
 * This view has a couple of major things
 
 * Item Details: the json representation is the item.  This includes header information (which is internally used), and everything else, which is closed by the "data" key.  Those are all the fields that ultimately the client (you) are sending.
@@ -132,7 +132,7 @@ You can search by any available attribute in the schema, such as accountid, prod
 
 * When viewing item details, the bottom contains 2 buttons. Refresh and Correct/Update. Selecting the latter brings up the following screen
 
-![](images/image01.png)
+![](mc-images/image01.png)
 
 This allows you modify the field of any item. (Just like modifying the DB).  Notice that dimensions become a selectable list, and blocks are not editable in this view. For that, you must view the actual JSON (since blocks are json elements anyway).  To do that, hit the JSON button on the top.  Doing show brings up the raw json that can be edited.
 
@@ -143,11 +143,11 @@ Item Entitlement
 * You have several options you user to see if a record is entitled or belongs to a user. 
 
 * You can view the details of the record by double clicking on a record. The explore account window will appear. In the middle section, you will see the users section and this will show all users who should get this record.
-* ![](images/image44.png)
+* ![](mc-images/image44.png)
 * View the data in the user's manifest from community user management (see community user manifest section below)
 * By typing in the userid in the User ID field.
 
-![](images/image24.png)
+![](mc-images/image24.png)
 
 ## 
 
@@ -155,7 +155,7 @@ Item Entitlement
 
 * MC has the ability to see the history of changes per record. To view this expand the Item History section by pressing Item History. If you select any record, the history of that record will be displayed below in the item history section.
 
-![](images/image32.png)
+![](mc-images/image32.png)
 
 * This shows everything that has happened to this one item since it has been created.  The history panel will be updated every time the item is updated (say new account attributes).  Good for tracking when things change when there is a data discrepancy.
 
@@ -163,18 +163,18 @@ Item Entitlement
 
 You can always back up your data by exporting it via CSV.  The columns will simply be what you see in the MC view.  Similarly you can also import data using the same way to test Liquid Decisions or to put in data in the event something in the back end is not ready.  The same can be said for JSON.
 
-# ![](images/image35.png)
+# ![](mc-images/image35.png)
 
 * Select Export Items
 * A new dialog box will appear for Export File Options
 
-![](images/image29.png)
+![](mc-images/image29.png)
 
 * Select the format of either CSV or JSON.
 * Select Export Selected or Export All from the table you are looking at and another dialog Save window will appear.
 * Enter a name for the file you want to save, select the location you want it in, and click Save
 
-![](images/image19.png)
+![](mc-images/image19.png)
 
 ## Viewing cart/order Information
 
@@ -182,12 +182,12 @@ One of the most useful functions is to look at the statuses of cart being built 
 
 * To view cart information, add the Cart item to the blotter
 
-![](images/image27.png)
+![](mc-images/image27.png)
 
 * You have the option to filter by any attribute used in the cart, like acountId, userId, cartId, externalID (the host system order number), etc
 * If you click on any cart and have the item history expanded you will see all of the stages that cart went through.  The screen shot below shows the selected cart and the different statuses that cart went through.
 
-![](images/image28.png)
+![](mc-images/image28.png)
 
 * In the state column you have the following states for the cart
 
@@ -198,26 +198,26 @@ One of the most useful functions is to look at the statuses of cart being built 
 * The appTime column is the time it takes to do the action. Its in miliseconds so you take the number and move the decimal over to the left three to get seconds. ex: 1485 is actually 1.45 seconds.
 * The processStatus column shows what the user action they performed editing, verify, or submit. If the host system sends it, it will have verified or submitted.
 
-![](images/image18.png)
+![](mc-images/image18.png)
 
 * To look at cart errors being returned from the host system you see those in the receiptMessage column
 
-![](images/image41.png)
+![](mc-images/image41.png)
 
 # Community User Management
 
 ## How do I setup a user for Mission Control 
 
 * A user who is not part of the data feed from the source host system, needs to be added manually to MC to access the system. These are admin, service desk, developers, etc.
-* To create a new user go to  Community User Management located at the top bar.![](images/image21.png)
+* To create a new user go to  Community User Management located at the top bar.![](mc-images/image21.png)
 
 * Then click on the Invite a New User button
 
-![](images/image05.png)
+![](mc-images/image05.png)
 
 * A dialog box will come that will ask you for the email of the person you want to invite
 
-![](images/image39.png)
+![](mc-images/image39.png)
 
 * Once you type in the email of the user and click ok. An invitation will be sent out to the user to register and create a password.
 
@@ -235,15 +235,15 @@ One of the most useful functions is to look at the statuses of cart being built 
 
 * Find the user in the top blotter, or type in all or part of their userID and select it.
 
-![](images/image43.png)
+![](mc-images/image43.png)
 
 * Then expand the user roles section and with the user select, select the role you want to give the user and hit the "Add Role For User" button.  
 
-![](images/image37.png)
+![](mc-images/image37.png)
 
 * After a moment, you should see the role you added appear in the lower right blotter, which means that the user is now entitled to that role, and will now be able to login to Mission Control or Decisions Console.
 
-# ![](images/image00.png)
+# ![](mc-images/image00.png)
 
 ## Setting Password for users
 
@@ -255,13 +255,13 @@ Users of the Liquid Decisions app can set and manage their own password. For tho
 
 * Right click on the user(s) and select Set Password
 
-# ![](images/image20.png)
+# ![](mc-images/image20.png)
 
 * Set Password dialog box will appear. Type in a New Password and repeat it in the Confirm Password.
 
 \*Note: The password must have the following conditions
 
-![](images/image31.png)
+![](mc-images/image31.png)
 
 ## Setting Permission for Users
 
@@ -275,16 +275,16 @@ There will be times where users need to have their data permission for the first
 
 * Right click on the user(s) and select Setup Permissions
 
-# ![](images/image20.png)
+# ![](mc-images/image20.png)
 
 * A dialog box will appear to choose which ones and which type to permission
 
-![](images/image38.png)
+![](mc-images/image38.png)
 
 * Select, Selected and for All Types, the users permission will begin shortly
 * You can see the progress of the permissioning in the section of MC that says Tasks in Progress below the User Roles section.
 
-![](images/image26.png)
+![](mc-images/image26.png)
 
 * When the task says Completed, then the user can begin registering or the data will begin flowing down to the device.
 
@@ -299,12 +299,12 @@ The manifest is the area where you can see how many of each type of data is perm
 * On the right-side of MC there is a button that says User Permission Summary.
 * Click on this to expand the view and see the list of permissioned items for the user.
 
-![](images/image46.png)
+![](mc-images/image46.png)
 
 * From the Use Permission Summary view, you can double click on any of the Item Types to see the actual data that makes up the count.  A dialog window will open showing the item data in the standard item blotter.
 * Below, I am looking at Accounts that belong to this user.
 
-![](images/image09.png)
+![](mc-images/image09.png)
 
 * You can filter further in this window, just like you would do in the item area of MC
 
@@ -314,7 +314,7 @@ The device management section of MC looks at the individual devices that have re
 
 You access the device management section by clicking the section called Device Management
 
-![](images/image40.png)
+![](mc-images/image40.png)
 
 ## Finding the Information
 
@@ -327,7 +327,7 @@ You access the device management section by clicking the section called Device M
 * Time Period
 * Synch Status
 
-![](images/image25.png)
+![](mc-images/image25.png)
 
 * Once you have the user and DeviceId you want to view, click on that row to highlight it.
 * You can scroll to the right and will see more information about the device. You can see:
@@ -351,7 +351,7 @@ You access the device management section by clicking the section called Device M
 * Device Notification Token
 * Resource Name
 
-![](images/image10.png)
+![](mc-images/image10.png)
 
 ## 
 
@@ -379,23 +379,23 @@ MC allows you to view the actual data that is being sent to the device by item t
 
 * To view this information expand the Device Activity Detail button on the right-hand side of MC.
 
-![](images/image23.png)![](images/image11.png)
+![](mc-images/image23.png)![](mc-images/image11.png)
 
 * You have the option of viewing 
 
 * Recent Device Activity - allows you to see the different synch times with start and stop times as well as how long it takes
 * You can change the date and time ranges to narrow the data to a specific window of time
 
-![](images/image04.png)
+![](mc-images/image04.png)
 
 * Device Synch Log - allows you to see what item type is being sent and the status. Narrow the time window you want to see and then click Get Synch Log
 
-![](images/image12.png)
+![](mc-images/image12.png)
 
 * Device Pending Counts - Allows you to see what item types are pending and how many. Click on Recalculate Selected and it will display the latest pending items, if any
 * You can see pending updates and deletes
 
-![](images/image16.png)
+![](mc-images/image16.png)
 
 # Importing from the Source Data using LES
 
@@ -409,11 +409,11 @@ MC allows a user to import new data or re-import the data into Liquid Decisions 
 * Pause Delta Refresh - this stops the delta job for the item(s) you choose
 * Cancel Full Refresh -this cancels the full load job for the item(s) you choose
 
-![](images/image49.png)
+![](mc-images/image49.png)
 
 * By Selecting any of the above options you will get a new window to select the items you want to action on.
 
-![](images/image13.png)
+![](mc-images/image13.png)
 
 * Select the items you want and click on the lower right-hand side button. In this case it is a Full Refresh. This will change depending on what action you select from the LES menu.
 
