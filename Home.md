@@ -1,20 +1,24 @@
-# Liquid Decisions JSON REST API
+# Liquid Platform Wiki
+
+
+## API guide
+
 ## Getting Started
 
-In order to use Liquid Decisions REST API the follow pre-requisites are required:
+In order to use Liquid Platform REST API the follow pre-requisites are required:
 
-1. Valid Liquid Decisions community
-2. [[OAuth2]] client id issued by Liquid Decisions
-3. [[OAuth2]] client secret issued by Liquid Decisions
+1. Valid Liquid Platform community
+2. [[OAuth2]] client id issued by Liquid Platform
+3. [[OAuth2]] client secret issued by Liquid Platform
 4. Credentials for the user authorized as a member of your community
 
-## Obtaining Liquid Decisions OAuth2 Access Token
+## Obtaining Liquid Platform OAuth2 Access Token
 
 All API calls require a valid [[OAuth2]] access token. This token should be cached by the calling application. It may expire over time based on community configuration, in which case it will need to be refreshed.
 
-## Sending Data to Liquid Decisions
+## Sending Data to Liquid Platform
 
-Use [[Upsert API]] to send updates, creates, and deletes to Liquid Decisions.
+Use [[Upsert API]] to send updates, creates, and deletes to Liquid Platform.
 
 ## Replicating Updates
 
@@ -27,7 +31,7 @@ Use [[JSON Transactions Interface]] to allow LD to submit transactions against n
 
 ## Summiting Batch Import Jobs
 
-Use [[Batch  Import and Export]] to submit batch import jobs to Liquid Decisions.
+Use [[Batch  Import and Export]] to submit batch import jobs to Liquid Platform.
 
 ## Configuring Insight Pop using Mission Control
 
