@@ -3,7 +3,8 @@
 ##Getting started
 
 1. Request an account with [Liquid Partner Forum](Knowledge-Base) so you can use it like StackOverflow to get direct answers from Liquid Platform development team. You can search the knowledge base and ask questions.
-2. Become familiar with the structure of [Liquid Platform schema definitions](Item-Schema).
+2. Understand the legacy system you are integrating with. Each system is unique and even among packaged products like SAP each customer implementation is unique.
+3. Become familiar with the structure of [Liquid Platform schema definitions](Item-Schema).
 2. Learn to use [Mission Control](Mission-Control) to inspect and customize item schemas.
 3. Study the data you are integrating and identify differences between the legacy system of record and Liquid Platform schemas. Customize either one as needed. 
 4. Identify the [integration tool](Integration-tools) or an ESB that you will use to connect the legacy system of record to your Liquid Platform community.
