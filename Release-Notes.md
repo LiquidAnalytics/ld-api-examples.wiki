@@ -1,4 +1,4 @@
-* [Oct2015]
+* [October 2015](Oct2015)
 * [Nov2015]
 * Dec2015.md
 * Jan2016.md
