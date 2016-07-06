@@ -1,5 +1,6 @@
 | *Release* | *Date available* |
 |---|---|
+| [July 2016](July2016)  |  July 6th, 2016 |
 | [June 2016](June2016)  |  June 2nd, 2016 |
 | [May 2016](May2016)  |  May 6th, 2016 |
 | [April 2016](April2016)  | April 7th, 2016  |
