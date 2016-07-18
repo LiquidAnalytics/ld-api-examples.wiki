@@ -1,5 +1,16 @@
+Liquid Decisions Server undergoes 12 monthly releases per year. The server is released monthly to Prod in the evening on the first Thursday of every month, and to ProdB on the preceding business day (typically Wednesday evening). The final QA release is released five business days prior.
+
 | *Release* | *Date available* |
 |---|---|
+| April 2017 | April 6th, 2017 |
+| March 2017 | March 2nd, 2017 |
+| February 2017 | February 2nd, 2017 |
+| January 2017 | January 5th, 2017 |
+| December 2016  | December 1st, 2016 |
+| November 2016  | November 3rd, 2016 |
+| October 2016  |  October 6th, 2016 |
+| September 2016  |  September 1st, 2016 |
+| August 2016  | August 4th, 2016  |
 | [July 2016](July2016)  |  July 6th, 2016 |
 | [June 2016](June2016)  |  June 2nd, 2016 |
 | [May 2016](May2016)  |  May 6th, 2016 |
