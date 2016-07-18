@@ -22,7 +22,7 @@ Liquid Decisions Server undergoes 12 monthly releases per year. The server is re
 | [November 2015](Nov2015)| November 5th, 2015|
 |[October 2015](Oct2015) | October 1st, 2015 |
 
- Older release notes are available upon request.
+ Older release notes from Jan 2015 through Sept 2015 are available upon request.
 
 
 
