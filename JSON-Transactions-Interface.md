@@ -5,7 +5,8 @@ customer needs to implement an endpoint that conforms to the following specifica
 
 ### HTTP POST
 
-The endpoint must accept an HTTP POST protected with BASIC HTTP Authentication.
+The endpoint must accept an HTTP POST.
+The POST call is protected with an OAuth2 Authorization header or BASIC HTTP Authentication. 
 
 #### POST Body
 
