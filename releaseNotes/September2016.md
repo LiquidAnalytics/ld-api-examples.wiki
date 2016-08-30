@@ -2,7 +2,7 @@
 
 ## Cross-region replication
 
-This release includes ability to replicate data across geographical regions. This is only available in dev.
+This release includes the ability to replicate data across geographical regions. This is only available in dev.
 
 ## AWS component upgrades
 
@@ -18,7 +18,7 @@ This release brings all of the AWS components up to date with latest upgrades an
 
 #Risks and Known Issues
 
-There are no known issues or risks.
+Because of the AWS library upgrades, some users may need to uninstall Mission Control by clearing the WebStart cache and reinstalling it from [https://ldcloud.liquidanalytics.com/missioncontrol/](https://ldcloud.liquidanalytics.com/missioncontrol/)
 
 #Maintenance Window
 
