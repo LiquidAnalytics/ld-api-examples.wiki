@@ -1,0 +1,66 @@
+#Major Changes and New Features Summary
+
+## Cross-region replication
+
+This release includes ability to replicate data across geographical regions. This is only available in dev.
+
+## AWS component upgrades
+
+This release brings all of the AWS components up to date with latest upgrades and security improvements.
+
+#Change Log
+
+1. Webhook trigger now handles retries more gracefully
+2. Fixes for less commonly used entitlement paths involving lists of primitives.
+3. SQL scratch pad results sorting is now consistent with the MC blotters
+4. Materialized view generation failures are now logged.
+
+
+#Risks and Known Issues
+
+There are no known issues or risks.
+
+#Maintenance Window
+
+This server deployment does not require a maintenance window.
+
+#Special Deployment Notes
+
+This release requires that the WebSocket relay is updated as well.
+
+#Release Schedule 
+
+| Date     | Environment|
+|----------|------------|
+| 8/30/2016| ProdB |
+| 9/1/2016| Prod |
+
+#ProdB Validation
+
+Testers assigned to each customer use the current production client app to verify there are no new issues introduced in ProdB:
+
+1. In settings change the server URL to `https://ldcloud-b.liquidanalytics.com`
+2. Perform exploratory testing
+3. Report only *new* issues found, distinguishing between what may be caused by the server from what is a client-side issue
+	* Sync
+	* Transactions
+	* Registrations
+	* Authentication
+	* On-demand functions
+	* Queries
+
+	
+#Prod Validation
+
+Testers assigned to each customer use the current production client app to verify there are no new issues introduced in Prod:
+
+1. In settings make sure the server URL is `https://ldcloud.liquidanalytics.com`
+2. Perform exploratory testing
+3. Report only *new* issues found, distinguishing between what may be caused by the server from what is a client-side issue
+	* Sync
+	* Transactions
+	* Registrations
+	* Authentication
+	* On-demand functions
+	* Queries
+
