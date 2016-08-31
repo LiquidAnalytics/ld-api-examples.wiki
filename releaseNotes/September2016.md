@@ -12,7 +12,7 @@ This release brings all of the AWS components up to date with latest upgrades an
 
 1. Webhook trigger now handles retries more gracefully
 2. Entitlement paths involving lists of primitives are now interpreted in the same way in on-premise and cloud environments.
-3. SQL scratch pad results sorting is now consistent with the MC blotters
+3. Updated the sorting of null/empty values in MC to be consistent with Insight Pop datagrids in the Decisions app
 4. Materialized view generation failures are now logged.
 
 
