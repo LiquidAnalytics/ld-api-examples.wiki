@@ -2,7 +2,7 @@
 
 ## Cross-region replication
 
-This release includes the ability to replicate data across geographical regions. This is only available in dev.
+This release includes the ability to replicate data between Liquid Platform multicommunity environments. This is an experimental feature only offered to selected communities.
 
 ## AWS component upgrades
 
@@ -11,7 +11,7 @@ This release brings all of the AWS components up to date with latest upgrades an
 #Change Log
 
 1. Webhook trigger now handles retries more gracefully
-2. Fixes for less commonly used entitlement paths involving lists of primitives.
+2. Entitlement paths involving lists of primitives are now interpreted in the same way in on-premise and cloud environments.
 3. SQL scratch pad results sorting is now consistent with the MC blotters
 4. Materialized view generation failures are now logged.
 
