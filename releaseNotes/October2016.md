@@ -44,8 +44,8 @@ This release requires that the WebSocket relay is updated as well.
 
 | Date     | Environment|
 |----------|------------|
-| 8/30/2016| ProdB |
-| 9/1/2016| Prod |
+| 10/5/2016| ProdB |
+| 10/6/2016| Prod |
 
 #ProdB Validation
 
