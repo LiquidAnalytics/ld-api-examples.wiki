@@ -30,7 +30,7 @@ This release focuses on the ability to replicate data between Liquid Platform mu
 
 #Risks and Known Issues
 
-Because of the AWS library upgrades, some users may need to uninstall Mission Control by clearing the WebStart cache and reinstalling it from [https://ldcloud.liquidanalytics.com/missioncontrol/](https://ldcloud.liquidanalytics.com/missioncontrol/)
+No known risks and issues.
 
 #Maintenance Window
 
