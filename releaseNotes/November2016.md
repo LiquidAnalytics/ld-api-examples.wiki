@@ -7,7 +7,7 @@ This release focuses on the ability to replicate data between Liquid Platform mu
 #Change Log
 
 1. Ability to specify path override on Entitlement Queries. This improves flexibility when customizing entitlements.
-2. Replication of items, item history, transactions, and configuration is now individually configurable.
+2. Replication of items, item history, transactions, and configuration is now individually configurable and production ready.
 3. Improvements to memory utilization and stability of the server.
 
 
