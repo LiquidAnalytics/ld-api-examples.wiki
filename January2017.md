@@ -1,11 +1,21 @@
 #Major Changes and New Features Summary
 
-## Major feature 1
+## Additional resiliency processing materialized views
+Materialized view rebuild flow has been improved to reduce rebuild errors.
+
+## Support for application based manifests
+Support for application specific manifests has been added, allowing devices to sync only a subset of item types.
+
+## Support for validation-only tokens
+Support for validation-only tokens has been added, allowing liquid clients to provide 3rd parties proof of authorization without granting any additional system access.
 
 #Change Log
 
-1. Minor change 1
-2. Minor change 2
+1. Additional server API has been added to support replication verification/validation
+2. Cross-environment transaction replication flow has been optimized to reduce added lag
+3. Some deprecated and unused item schema flags have been removed
+4. Editing items in MC now requires 1 less click before typing json
+5. SQLStatementTime LPS metric has been removed. Please see similar CloudWatch metrics tracked directly in AWS instead.
 
 #Risks and Known Issues
 
