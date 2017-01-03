@@ -16,6 +16,7 @@ Support for validation-only tokens has been added, allowing liquid clients to pr
 3. Some deprecated and unused item schema flags have been removed
 4. Editing items in MC now requires 1 less click before typing json
 5. SQLStatementTime LPS metric has been removed. Please see similar CloudWatch metrics tracked directly in AWS instead.
+6. Device Management in MC now supports searching by authenticated user and application manifest id.
 
 #Risks and Known Issues
 
