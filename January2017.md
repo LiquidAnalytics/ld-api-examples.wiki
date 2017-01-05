@@ -28,7 +28,8 @@ This server deployment does not require a maintenance window.
 
 #Special Deployment Notes
 
-This release requires that the WebSocket relay is updated as well.
+1. applicationManifestId must be added to the deviceInfo table prior to new registrations against prod-b
+2. The updated materialized view logic may require a manual rebuild on the first day after deployment. PMs please monitor communities carefully.
 
 #Release Schedule 
 
