@@ -18,7 +18,7 @@ An example scope value may be:
 
 scope=MyCommunity
 
-## Code Example
+## Python Code Example
 
 ```python
 resp = requests.post(options.hostUrl + '/ls/api/oauth2/token', data={
@@ -33,3 +33,22 @@ accessToken = accessInfo['access_token']
 ```
 
 Complete source code can be found [here](https://github.com/LiquidAnalytics/ld-api-examples/blob/master/python/oauth2Token.py)
+
+## Java Code Example
+```java
+PostMethod tokenMethod = new PostMethod(host + "/ls/api/oauth2/token");
+tokenMethod.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+tokenMethod.addParameter("grant_type", "password");
+tokenMethod.addParameter("username", username);
+tokenMethod.addParameter("password", password);
+tokenMethod.addParameter("scope", "community=" + community);
+
+HttpClient httpClient = new HttpClient();
+httpClient.executeMethod(tokenMethod);
+
+String responseJsonString = tokenMethod.getResponseBodyAsString();
+JsonObject responseJson = new GsonBuilder().create().fromJson(responseJsonString, JsonObject.class);
+String token = responseJson.get("access_token").getAsString();
+```
+
+Complete source code can be found [here](https://github.com/LiquidAnalytics/ld-api-examples/blob/master/java/Oauth2Example.java)
