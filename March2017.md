@@ -70,3 +70,8 @@ Testers assigned to each customer use the current production client app to verif
 	* Authentication
 	* On-demand functions
 	* Queries
+
+
+# A note on the AWS S3 outage on February 28.
+AWS was offline for the majority of the afternoon on February 28.  Liquid’s infrastructure is split across multiple zones for redundancy and DR.  S3 is a software service that is the industry standard for storing files and is provided as a redundant service across all zones and regions.  The last time that AWS experienced an S3 outage was 8 years ago.  
+As we are always seeking to improve our performance and stability, we are using this opportunity to evaluate our dependency on other AWS services.  We will develop internal best practices to ensure that we do not have a system outage if an AWS service fails.  You will notice improvements in future releases.  We apologize for this inconvenience.
