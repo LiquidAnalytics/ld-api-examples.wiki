@@ -23,7 +23,6 @@ The OpenAPI Schema exposed by LPS now has added information for use by tools suc
 4. Passthrough functions now support OAuth2 compliant authorization.
 5. The CSV Import function now has enhanced error messages.
 6. A predictive entitlements bug has been resolved that caused unnecessary increased database load.
-7. 
 
 
 #Risks and Known Issues
