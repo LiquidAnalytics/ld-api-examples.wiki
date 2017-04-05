@@ -4,7 +4,7 @@
 Predictive Entitlements process ensures that item types being permission have a task count higher than 0 before permissioning the item type.
 
 ## Loading Server Cryptographic keys from local directory
-This improvement allows the server to continue to authenticate existing users in the case of an S3 outage.
+This improvement allows the server to continue to authenticate existing user tokens and grant new tokens in the case of an S3 outage.
 
 ## OpenAPI support for swagger.json
 
