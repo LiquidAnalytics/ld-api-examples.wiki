@@ -33,26 +33,26 @@ A lighter-weight version of the /tokenInfo API has been added (invoke using GET 
 
 
 
-#Risks and Known Issues
+# Risks and Known Issues
 
 No known risks or issues.
 
-#Maintenance Window
+# Maintenance Window
 
 This server deployment does not require a maintenance window.
 
-#Special Deployment Notes
+# Special Deployment Notes
 
 1. One node of the prior version of the server (Jan 2017) should be removed from the load balancer and left running to drain all deprecated queues. Once all deprecated queues are drained, this node can be removed.
 
-#Release Schedule 
+# Release Schedule 
 
 | Date     | Environment|
 |----------|------------|
 | 2/1/2017| ProdB |
 | 2/2/2017| Prod |
 
-#ProdB Validation
+# ProdB Validation
 
 Testers assigned to each customer use the current production client app to verify there are no new issues introduced in ProdB:
 
@@ -67,7 +67,7 @@ Testers assigned to each customer use the current production client app to verif
 	* Queries
 
 	
-#Prod Validation
+# Prod Validation
 
 Testers assigned to each customer use the current production client app to verify there are no new issues introduced in Prod:
 
