@@ -1,4 +1,4 @@
-#Major Changes and New Features Summary. All changes are cloud only.
+# Major Changes and New Features Summary. All changes are cloud only.
 
 ## Future S3 failures will not cause an LPS system outage.
 Two "hard dependencies" on S3 in the critical path of device/server communication have been removed. In the event of a future S3 outage only features that are critically dependent upon S3 such as Media Library should be impacted.
@@ -15,7 +15,7 @@ Previously any user with access to set passwords for other users could use this 
 ## OpenAPI related enhancements
 The OpenAPI Schema exposed by LPS now has added information for use by tools such as ReDoc.
 
-#Change Log. All changes are cloud only.
+# Change Log. All changes are cloud only.
 
 1. Fixed a bug that would cause MC to fail using the Function Testing panel if no functions were available to test.
 2. The "highest load" and "pause percent" displays in MC are now more nicely formatted.
@@ -25,17 +25,17 @@ The OpenAPI Schema exposed by LPS now has added information for use by tools suc
 6. A predictive entitlements bug has been resolved that caused unnecessary increased database load.
 
 
-#Risks and Known Issues
+# Risks and Known Issues
 
 No known risks or issues.
 
-#Maintenance Window
+# Maintenance Window
 
 This server deployment does not require a maintenance window.
 
-#Special Deployment Notes
+# Special Deployment Notes
 
-#Release Schedule 
+# Release Schedule 
 
 | Date     | Environment|
 |----------|------------|
