@@ -1,4 +1,4 @@
-# Major Changes and New Features Summary. All changes are cloud only.
+### Major Changes and New Features Summary. All changes are cloud only.
 
 ## Optimization of Predictive Entitlements Ticket #845
 Predictive Entitlements process ensures that item types being permission have a task count higher than 0 before permissioning the item type.
