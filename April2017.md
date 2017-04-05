@@ -6,7 +6,7 @@ _No Major Changes_
 
 1. Last Transaction Field was previously being incorrectly set to Device Information Version.
 2. REST Service calls can now be configured to retry incase of connection timeout.
-3.Device Transaction Poll has been updated to evenly divide its connection timeout allotment  between all Transactions to ensure that they are all processed without causing a Connection Timeout on the Device. 
+3. Device Transaction Poll has been updated to evenly divide its connection timeout allotment  between all Transactions to ensure that they are all processed without causing a Connection Timeout on the Device. 
 4. After a Transaction has been completed in order to account for the potential race condition of an item being updated immediately after, the Item processing time is now compared to the Transaction processing time to determine if the Item latest revision reflects any updates due to the Transaction.
 
 # Risks and Known Issues
