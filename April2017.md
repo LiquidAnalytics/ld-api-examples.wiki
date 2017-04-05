@@ -1,5 +1,7 @@
 # Major Changes and New Features Summary
 
+_No Major Changes_
+
 ## Change Log
 
 1. Last Transaction Field was previously being incorrectly set to Device Information Version.
@@ -16,6 +18,8 @@ No known risks or issues.
 This server deployment does not require a maintenance window.
 
 # Special Deployment Notes
+
+_No Special Deployment Notes_
 
 # Release Schedule 
 
