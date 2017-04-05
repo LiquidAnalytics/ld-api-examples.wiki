@@ -1,4 +1,4 @@
-#Major Changes and New Features Summary
+# Major Changes and New Features Summary
 
 ## (Cloud Only) OpenAPI CRUD interfaces are now finalized
 OpenAPI interfaces for sending data into LPS are now supported across all environments. The OpenAPI interface should be used for all future integration projects. OpenAPI documentation is segregated by schema bundle within each community.
@@ -9,7 +9,7 @@ LPS heavily utilizes Amazon SQS and the usage of SQS has been made much more eff
 ## (Cloud Only) GET variant of /tokenInfo API
 A lighter-weight version of the /tokenInfo API has been added (invoke using GET vs POST method). This call will return much faster but with less information.
 
-#Change Log (all changes are cloud only unless otherwise noted)
+# Change Log (all changes are cloud only unless otherwise noted)
 
 1. (Cloud and On-Prem) A bug has been resolved that would cause out of order item versions to be replicated. (This bug would sometimes allow sales reps to resubmit the same order multiple times)
 2. MC 'Invite User' function now accepts a comma separated list of email addresses. This list can contain complex entries such as '"Alvarez, Jose" <JEAlvarez@empirenorth.com>'
