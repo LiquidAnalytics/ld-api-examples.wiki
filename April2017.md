@@ -17,8 +17,6 @@ This server deployment does not require a maintenance window.
 
 # Special Deployment Notes
 
-1. One node of the prior version of the server (Jan 2017) should be removed from the load balancer and left running to drain all deprecated queues. Once all deprecated queues are drained, this node can be removed.
-
 # Release Schedule 
 
 | Date     | Environment|
