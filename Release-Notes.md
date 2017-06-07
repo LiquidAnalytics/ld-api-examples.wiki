@@ -11,9 +11,9 @@ Liquid Decisions Server undergoes 12 monthly releases per year. The server is re
 | September 2017 | September 7th, 2017 |
 | August 2017 | August 3rd, 2017 |
 | July 2017 | July 6th, 2017 |
-| June 2017 | June 8th, 2017 |
-| May 2017 | May 4th, 2017 |
-| April 2017 | April 6th, 2017 |
+| [June 2017](June2017) | June 8th, 2017 |
+| [May 2017](May2017) | May 4th, 2017 |
+| [April 2017](April2017) | April 6th, 2017 |
 | [March 2017](March2017) | March 9th, 2017 |
 | [February 2017](February2017) | February 2nd, 2017 |
 | [January 2017](January2017) | January 5th, 2017 |
