@@ -4,7 +4,7 @@
 
 ## Change Log
 
-1. Server accepts Field Values of Type Double that are sent as an empty string.
+1. Server handles Field Values of Type Double that are sent as an empty string with out dropping the item.
 2. Item Truncate failing when item contained a field type of Local Date and Local Date Time has been resolved.
 3. Added customer Open Heartbeat API
 4. Server and Relay data structure inconsistencies that caused items to be dropped have been resolved.
