@@ -1,3 +1,7 @@
+
+Note: As of March 5th, the schedule and details of each release will be provided in your community info website. Please sign in here: https://info.liquidanalytics.com/
+
+
 Liquid Decisions Server undergoes 12 monthly releases per year. The server is released monthly to Prod in the evening on the first Thursday of every month, and to ProdB on the preceding business day (typically Wednesday evening). The final QA release is released five business days prior.
 
 | *Release* | *Date available* |
